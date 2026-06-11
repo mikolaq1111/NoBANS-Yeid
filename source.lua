@@ -113,19 +113,19 @@ isLegacyChat = TextChatService.ChatVersion == Enum.ChatVersion.LegacyChatService
 end)) or false]]
 
 -- xylex & europa
-local iyassets = {
-	["infiniteyield/assets/bindsandplugins.png"] = "rbxassetid://5147695474",
-	["infiniteyield/assets/close.png"] = "rbxassetid://5054663650",
-	["infiniteyield/assets/editaliases.png"] = "rbxassetid://5147488658",
-	["infiniteyield/assets/editkeybinds.png"] = "rbxassetid://129697930",
-	["infiniteyield/assets/edittheme.png"] = "rbxassetid://4911962991",
-	["infiniteyield/assets/editwaypoints.png"] = "rbxassetid://5147488592",
-	["infiniteyield/assets/imgstudiopluginlogo.png"] = "rbxassetid://4113050383",
-	["infiniteyield/assets/logo.png"] = "rbxassetid://1352543873",
-	["infiniteyield/assets/minimize.png"] = "rbxassetid://2406617031",
-	["infiniteyield/assets/pin.png"] = "rbxassetid://6234691350",
-	["infiniteyield/assets/reference.png"] = "rbxassetid://3523243755",
-	["infiniteyield/assets/settings.png"] = "rbxassetid://1204397029"
+local iyaassets = { 
+["infiniteyield/assets/bindsandplugins.png"] = "rbxassetid://5147695474", 
+["infiniteyield/assets/close.png"] = "rbxassetid://5054663650", 
+["infiniteyield/assets/editaliases.png"] = "rbxassetid://5147488658", 
+["infiniteyield/assets/editkeybinds.png"] = "rbxassetid://129697930", 
+["infiniteyield/assets/edittheme.png"] = "rbxassetid://4911962991", 
+["infiniteyield/assets/editwaypoints.png"] = "rbxassetid://5147488592", 
+["infiniteyield/assets/imgstudiopluginlogo.png"] = "rbxassetid://4113050383", 
+["infiniteyield/assets/logo.png"] = "rbxassetid://1352543873", 
+["infiniteyield/assets/minimize.png"] = "rbxassetid://2406617031", 
+["infiniteyield/assets/pin.png"] = "rbxassetid://6234691350", 
+["infiniteyield/assets/reference.png"] = "rbxassetid://3523243755",
+["infiniteyield/assets/settings.png"] = "rbxassetid://1204397029"
 }
 
 local function getcustomasset(asset)
@@ -137,7 +137,7 @@ local function getcustomasset(asset)
 			return result
 		end
 	end
-	return iyassets[asset]
+	return iyaassets[asset]
 end
 
 if makefolder and isfolder and writefile and isfile then
@@ -167,7 +167,7 @@ Dark = Instance.new("Frame")
 Cmdbar = Instance.new("TextBox")
 CMDsF = Instance.new("ScrollingFrame")
 cmdListLayout = Instance.new("UIListLayout")
-SettingsButton = Instance.new("ImageButton")
+SettingsButton = Instance.new("TextButton")
 ColorsButton = Instance.new("ImageButton")
 Settings = Instance.new("Frame")
 Prefix = Instance.new("TextLabel")
@@ -191,7 +191,7 @@ Tooltip = Instance.new("Frame")
 Title_3 = Instance.new("TextLabel")
 Description = Instance.new("TextLabel")
 IntroBackground = Instance.new("Frame")
-Logo = Instance.new("ImageLabel")
+Logo = Instance.new("TextLabel")
 Credits = Instance.new("TextBox")
 KeybindsFrame = Instance.new("Frame")
 Close = Instance.new("TextButton")
@@ -250,7 +250,7 @@ Delete_7 = Instance.new("TextButton")
 PluginEditor = Instance.new("Frame")
 background_3 = Instance.new("Frame")
 Dark_2 = Instance.new("Frame")
-Img = Instance.new("ImageButton")
+Img = Instance.new("TextLabel")
 AddPlugin = Instance.new("TextButton")
 FileName = Instance.new("TextBox")
 About = Instance.new("TextLabel")
@@ -353,8 +353,45 @@ local function styleObject(v)
 	if not v:IsA("GuiObject") then return end
 
 	-- Skip specific containers
-	if v.Name == "ScaledHolder" or v.Name == "IntroBackground" or v.Name == "Logo" or v.Name == "ParticleContainer" or v.Name == "Sparkle" then
+	if v.Name == "ScaledHolder" or v.Name == "ParticleContainer" or v.Name == "Sparkle" then
 		return
+	end
+
+	-- Dynamically replace all image-based close/minimize/settings/pin/reference/logo icons with text/unicode symbols
+	if v:IsA("ImageLabel") or v:IsA("ImageButton") then
+		local parent = v.Parent
+		if parent and parent:IsA("TextButton") then
+			local symbol = ""
+			local textFont = Enum.Font.GothamBold
+			local textSize = 14
+			
+			if parent.Name == "Close" or parent.Name:find("Exit") or parent.Name == "CloseButton" or parent.Name == "Delete" then
+				symbol = "×"
+				textSize = 16
+			elseif parent.Name == "Hide" or parent.Name == "Minimize" then
+				symbol = "−"
+				textSize = 16
+			elseif parent.Name == "PinButton" then
+				symbol = "📌"
+				textSize = 12
+			elseif parent.Name == "SettingsButton" or parent.Name == "Settings" then
+				symbol = "⚙"
+				textSize = 14
+			elseif parent.Name == "ReferenceButton" then
+				symbol = "❓"
+				textSize = 12
+			end
+			
+			if symbol ~= "" then
+				v.Visible = false
+				parent.Text = symbol
+				parent.TextColor3 = Color3.fromRGB(255, 255, 255)
+				parent.Font = textFont
+				parent.TextSize = textSize
+			end
+		elseif v.Name == "Logo" then
+			v.Visible = false
+		end
 	end
 
 	-- Apply modern fonts
@@ -757,16 +794,22 @@ SettingsButton.Parent = Holder
 SettingsButton.BackgroundTransparency = 1
 SettingsButton.Position = UDim2.new(0, 230, 0, 0)
 SettingsButton.Size = UDim2.new(0, 20, 0, 20)
-SettingsButton.Image = getcustomasset("infiniteyield/assets/settings.png")
+SettingsButton.Text = "⚙"
+SettingsButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+SettingsButton.Font = Enum.Font.GothamMedium
+SettingsButton.TextSize = 16
 SettingsButton.ZIndex = 10
 
-ReferenceButton = Instance.new("ImageButton")
+ReferenceButton = Instance.new("TextButton")
 ReferenceButton.Name = "ReferenceButton"
 ReferenceButton.Parent = Holder
 ReferenceButton.BackgroundTransparency = 1
-ReferenceButton.Position = UDim2.new(0, 212, 0, 2)
-ReferenceButton.Size = UDim2.new(0, 16, 0, 16)
-ReferenceButton.Image = getcustomasset("infiniteyield/assets/reference.png")
+ReferenceButton.Position = UDim2.new(0, 212, 0, 0)
+ReferenceButton.Size = UDim2.new(0, 20, 0, 20)
+ReferenceButton.Text = "❓"
+ReferenceButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ReferenceButton.Font = Enum.Font.GothamMedium
+ReferenceButton.TextSize = 14
 ReferenceButton.ZIndex = 10
 
 Settings.Name = "Settings"
@@ -833,19 +876,35 @@ function makeSettingsButton(name,iconID,off)
 	button.Size = UDim2.new(1,0,0,25)
 	button.Text = ""
 	button.ZIndex = 10
-	local icon = Instance.new("ImageLabel")
+	
+	local icon = Instance.new("TextLabel")
 	icon.Name = "Icon"
 	icon.Parent = button
-	icon.Position = UDim2.new(0,5,0,5)
-	icon.Size = UDim2.new(0,16,0,16)
+	icon.Position = UDim2.new(0,5,0,0)
+	icon.Size = UDim2.new(0,16,1,0)
 	icon.BackgroundTransparency = 1
-	icon.Image = iconID
 	icon.ZIndex = 10
-	if off then
-		icon.ScaleType = Enum.ScaleType.Crop
-		icon.ImageRectSize = Vector2.new(16,16)
-		icon.ImageRectOffset = Vector2.new(off,0)
+	icon.Font = Enum.Font.GothamMedium
+	icon.TextSize = 14
+	icon.TextColor3 = Color3.fromRGB(255, 255, 255)
+	icon.TextXAlignment = Enum.TextXAlignment.Center
+	icon.TextYAlignment = Enum.TextYAlignment.Center
+	
+	local symbol = "⚙"
+	if name:find("Theme") then
+		symbol = "🎨"
+	elseif name:find("Keybinds") then
+		symbol = "⌨"
+	elseif name:find("Aliases") then
+		symbol = "🔤"
+	elseif name:find("Waypoints") then
+		symbol = "📍"
+	elseif name:find("Event") then
+		symbol = "⚡"
+	elseif name:find("Plugin") then
+		symbol = "🔌"
 	end
+	icon.Text = symbol
 	local label = Instance.new("TextLabel")
 	label.Name = "ButtonLabel"
 	label.Parent = button
@@ -1074,8 +1133,11 @@ Logo.BackgroundTransparency = 1
 Logo.BorderSizePixel = 0
 Logo.Position = UDim2.new(0, 125, 0, 127)
 Logo.Size = UDim2.new(0, 10, 0, 10)
-Logo.Image = getcustomasset("infiniteyield/assets/logo.png")
-Logo.ImageTransparency = 0
+Logo.Text = "NoBANS Yeid"
+Logo.TextColor3 = Color3.fromRGB(255, 255, 255)
+Logo.Font = Enum.Font.GothamBold
+Logo.TextScaled = true
+Logo.TextTransparency = 0
 Logo.ZIndex = 10
 
 Credits.Name = "Credits"
@@ -1803,7 +1865,10 @@ Img.Parent = background_3
 Img.BackgroundTransparency = 1
 Img.Position = UDim2.new(0, 242, 0, 3)
 Img.Size = UDim2.new(0, 100, 0, 95)
-Img.Image = getcustomasset("infiniteyield/assets/imgstudiopluginlogo.png")
+Img.Text = "🔌"
+Img.TextColor3 = Color3.fromRGB(255, 255, 255)
+Img.Font = Enum.Font.GothamBold
+Img.TextSize = 48
 Img.ZIndex = 10
 
 AddPlugin.Name = "AddPlugin"
@@ -12827,14 +12892,15 @@ addcmd("findfriendgroups", {}, function(args, speaker)
     local found = 0
 
     for _, group in ipairs(groups) do
-        if #group == 1 then continue end
-        local names = {}
-        for _, player in ipairs(group) do
-            table.insert(names, playerList and player.DisplayName or player.Name)
+        if #group > 1 then
+            local names = {}
+            for _, player in ipairs(group) do
+                table.insert(names, playerList and player.DisplayName or player.Name)
+            end
+            result = result .. index .. ". " .. table.concat(names, ", ") .. "\n"
+            index = index + 1
+            found = found + 1
         end
-        result = result .. index .. ". " .. table.concat(names, ", ") .. "\n"
-        index = index + 1
-        found = found + 1
     end
 
     createPopup("Friend Groups", found == 0 and "None" or result)
@@ -13037,23 +13103,23 @@ addcmd("jerk", {}, function(args, speaker)
 	humanoid.Died:Connect(stopTomfoolery)
 
 	while task.wait() do
-		if not jorkin then continue end
+		if jorkin then
+			local isR15 = r15(speaker)
+			if not track then
+				local anim = Instance.new("Animation")
+				anim.AnimationId = not isR15 and "rbxassetid://72042024" or "rbxassetid://698251653"
+				track = humanoid:LoadAnimation(anim)
+			end
 
-		local isR15 = r15(speaker)
-		if not track then
-			local anim = Instance.new("Animation")
-			anim.AnimationId = not isR15 and "rbxassetid://72042024" or "rbxassetid://698251653"
-			track = humanoid:LoadAnimation(anim)
-		end
-
-		track:Play()
-		track:AdjustSpeed(isR15 and 0.7 or 0.65)
-		track.TimePosition = 0.6
-		task.wait(0.1)
-		while track and track.TimePosition < (not isR15 and 0.65 or 0.7) do task.wait(0.1) end
-		if track then
-			track:Stop()
-			track = nil
+			track:Play()
+			track:AdjustSpeed(isR15 and 0.7 or 0.65)
+			track.TimePosition = 0.6
+			task.wait(0.1)
+			while track and track.TimePosition < (not isR15 and 0.65 or 0.7) do task.wait(0.1) end
+			if track then
+				track:Stop()
+				track = nil
+			end
 		end
 	end
 end)
@@ -13087,15 +13153,17 @@ end)
 
 addcmd("mutevc", {}, function(args, speaker)
 	for _, plr in getPlayer(args[1], speaker) do
-		if Players[plr] == speaker then continue end
-		Services.VoiceChatInternal:SubscribePause(Players[plr].UserId, true)
+		if Players[plr] ~= speaker then
+			Services.VoiceChatInternal:SubscribePause(Players[plr].UserId, true)
+		end
 	end
 end)
 
 addcmd("unmutevc", {}, function(args, speaker)
 	for _, plr in getPlayer(args[1], speaker) do
-		if Players[plr] == speaker then continue end
-		Services.VoiceChatInternal:SubscribePause(Players[plr].UserId, false)
+		if Players[plr] ~= speaker then
+			Services.VoiceChatInternal:SubscribePause(Players[plr].UserId, false)
+		end
 	end
 end)
 
@@ -13108,6 +13176,348 @@ addcmd("phonebook", {"call"}, function(args, speaker)
 	else
 		notify("Phonebook", "It seems you're not able to call anyone. Sorry!")
 	end
+end)
+
+-- R6 & R15 Rig, Animation, and Skin Customization Engine
+local neonRigOriginals = {}
+local rainbowRigActive = false
+local rainbowRigConnection = nil
+local glitchRigConnection = nil
+local swayConnection = nil
+local flipping = false
+
+local ragdollAttachments = {}
+local ragdollConstraints = {}
+local ragdollMotors = {}
+local isRagdolled = false
+
+local function getRigParts()
+	local char = Players.LocalPlayer.Character
+	if not char then return {} end
+	local parts = {}
+	for _, v in ipairs(char:GetDescendants()) do
+		if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+			table.insert(parts, v)
+		end
+	end
+	return parts
+end
+
+addcmd("neonrig", {"neonchar"}, function(args, speaker)
+	local color = args[1] and Color3.fromHex(args[1]) or Color3.fromRGB(0, 255, 255)
+	local char = Players.LocalPlayer.Character
+	if not char then return end
+	
+	for _, v in ipairs(getRigParts()) do
+		if not neonRigOriginals[v] then
+			neonRigOriginals[v] = {
+				Material = v.Material,
+				Color = v.Color,
+				Transparency = v.Transparency
+			}
+		end
+		v.Material = Enum.Material.Neon
+		v.Color = color
+	end
+end)
+
+addcmd("unneonrig", {"unneonchar"}, function(args, speaker)
+	for part, orig in pairs(neonRigOriginals) do
+		if part.Parent then
+			part.Material = orig.Material
+			part.Color = orig.Color
+			part.Transparency = orig.Transparency
+		end
+	end
+	neonRigOriginals = {}
+end)
+
+addcmd("rainbowrig", {"rainbowchar"}, function(args, speaker)
+	if rainbowRigActive then return end
+	rainbowRigActive = true
+	
+	rainbowRigConnection = RunService.RenderStepped:Connect(function()
+		local hue = (tick() * 0.5) % 1
+		local color = Color3.fromHSV(hue, 0.8, 1)
+		for _, v in ipairs(getRigParts()) do
+			if not neonRigOriginals[v] then
+				neonRigOriginals[v] = {
+					Material = v.Material,
+					Color = v.Color,
+					Transparency = v.Transparency
+				}
+			end
+			v.Material = Enum.Material.Neon
+			v.Color = color
+		end
+	end)
+end)
+
+addcmd("unrainbowrig", {"unrainbowchar"}, function(args, speaker)
+	rainbowRigActive = false
+	if rainbowRigConnection then
+		rainbowRigConnection:Disconnect()
+		rainbowRigConnection = nil
+	end
+	-- restore
+	for part, orig in pairs(neonRigOriginals) do
+		if part.Parent then
+			part.Material = orig.Material
+			part.Color = orig.Color
+			part.Transparency = orig.Transparency
+		end
+	end
+	neonRigOriginals = {}
+end)
+
+addcmd("glitchrig", {"glitchchar"}, function(args, speaker)
+	if glitchRigConnection then return end
+	
+	glitchRigConnection = RunService.RenderStepped:Connect(function()
+		local char = Players.LocalPlayer.Character
+		if not char then return end
+		for _, v in ipairs(char:GetDescendants()) do
+			if v:IsA("Motor6D") and v.Name ~= "RootJoint" then
+				v.Transform = CFrame.new(
+					math.random(-15, 15)/100,
+					math.random(-15, 15)/100,
+					math.random(-15, 15)/100
+				) * CFrame.Angles(
+					math.random(-25, 25)*math.pi/180,
+					math.random(-25, 25)*math.pi/180,
+					math.random(-25, 25)*math.pi/180
+				)
+			end
+		end
+	end)
+end)
+
+addcmd("unglitchrig", {"unglitchchar"}, function(args, speaker)
+	if glitchRigConnection then
+		glitchRigConnection:Disconnect()
+		glitchRigConnection = nil
+	end
+	local char = Players.LocalPlayer.Character
+	if char then
+		for _, v in ipairs(char:GetDescendants()) do
+			if v:IsA("Motor6D") then
+				v.Transform = CFrame.new()
+			end
+		end
+	end
+end)
+
+addcmd("ragdoll", {}, function(args, speaker)
+	if isRagdolled then return end
+	local char = Players.LocalPlayer.Character
+	if not char then return end
+	local humanoid = char:FindFirstChildOfClass("Humanoid")
+	if not humanoid then return end
+	
+	isRagdolled = true
+	humanoid.RequiresNeck = false
+	humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+	
+	for _, v in ipairs(char:GetDescendants()) do
+		if v:IsA("Motor6D") and v.Name ~= "RootJoint" then
+			local p0 = v.Part0
+			local p1 = v.Part1
+			if p0 and p1 then
+				v.Enabled = false
+				table.insert(ragdollMotors, v)
+				
+				local att0 = Instance.new("Attachment")
+				att0.CFrame = v.C0
+				att0.Parent = p0
+				table.insert(ragdollAttachments, att0)
+				
+				local att1 = Instance.new("Attachment")
+				att1.CFrame = v.C1
+				att1.Parent = p1
+				table.insert(ragdollAttachments, att1)
+				
+				local bsc = Instance.new("BallSocketConstraint")
+				bsc.Attachment0 = att0
+				bsc.Attachment1 = att1
+				bsc.LimitsEnabled = true
+				bsc.TwistLimitsEnabled = true
+				bsc.UpperLimit = 90
+				bsc.TwistLowerAngle = -45
+				bsc.TwistUpperAngle = 45
+				bsc.Parent = p0
+				table.insert(ragdollConstraints, bsc)
+			end
+		end
+	end
+end)
+
+addcmd("unragdoll", {}, function(args, speaker)
+	if not isRagdolled then return end
+	isRagdolled = false
+	local char = Players.LocalPlayer.Character
+	local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.RequiresNeck = true
+		humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+	end
+	
+	for _, v in ipairs(ragdollConstraints) do
+		pcall(function() v:Destroy() end)
+	end
+	for _, v in ipairs(ragdollAttachments) do
+		pcall(function() v:Destroy() end)
+	end
+	for _, v in ipairs(ragdollMotors) do
+		pcall(function() v.Enabled = true end)
+	end
+	
+	ragdollConstraints = {}
+	ragdollAttachments = {}
+	ragdollMotors = {}
+end)
+
+local function performFlip(direction)
+	if flipping then return end
+	local char = Players.LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid then return end
+	
+	flipping = true
+	local originalAutoRotate = humanoid.AutoRotate
+	humanoid.AutoRotate = false
+	
+	root.AssemblyLinearVelocity = Vector3.new(root.AssemblyLinearVelocity.X, 55, root.AssemblyLinearVelocity.Z)
+	
+	local rootJoint = char:FindFirstChild("LowerTorso") and root:FindFirstChild("Root") or root:FindFirstChild("RootJoint")
+	if rootJoint then
+		local startC0 = rootJoint.C0
+		local steps = 20
+		local duration = 0.5
+		
+		for i = 1, steps do
+			local alpha = i / steps
+			local angle = alpha * math.pi * 2 * (direction == "back" and 1 or -1)
+			rootJoint.C0 = startC0 * CFrame.Angles(angle, 0, 0)
+			task.wait(duration / steps)
+		end
+		rootJoint.C0 = startC0
+	end
+	
+	humanoid.AutoRotate = originalAutoRotate
+	flipping = false
+end
+
+addcmd("backflip", {}, function(args, speaker)
+	task.spawn(performFlip, "back")
+end)
+
+addcmd("frontflip", {}, function(args, speaker)
+	task.spawn(performFlip, "front")
+end)
+
+addcmd("sway", {"breathinganimation"}, function(args, speaker)
+	if swayConnection then return end
+	swayConnection = RunService.RenderStepped:Connect(function()
+		local char = Players.LocalPlayer.Character
+		if not char then return end
+		local t = tick()
+		for _, v in ipairs(char:GetDescendants()) do
+			if v:IsA("Motor6D") then
+				if v.Name == "Neck" or v.Name == "NeckJoint" then
+					v.Transform = CFrame.Angles(math.sin(t * 2) * 0.05, 0, math.sin(t * 1.5) * 0.02)
+				elseif v.Name:find("Arm") or v.Name:find("Shoulder") then
+					v.Transform = CFrame.Angles(0, 0, math.sin(t * 1.8) * 0.04)
+				elseif v.Name:find("Leg") or v.Name:find("Hip") then
+					v.Transform = CFrame.Angles(math.sin(t * 2) * 0.02, 0, 0)
+				end
+			end
+		end
+	end)
+end)
+
+addcmd("unsway", {"unbreathinganimation"}, function(args, speaker)
+	if swayConnection then
+		swayConnection:Disconnect()
+		swayConnection = nil
+	end
+	local char = Players.LocalPlayer.Character
+	if char then
+		for _, v in ipairs(char:GetDescendants()) do
+			if v:IsA("Motor6D") then
+				v.Transform = CFrame.new()
+			end
+		end
+	end
+end)
+
+local function setR15Scale(height, width, depth, head)
+	local char = Players.LocalPlayer.Character
+	local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+	if not humanoid then return end
+	
+	local hts = humanoid:FindFirstChild("BodyHeightScale")
+	local ws = humanoid:FindFirstChild("BodyWidthScale")
+	local ds = humanoid:FindFirstChild("BodyDepthScale")
+	local hs = humanoid:FindFirstChild("HeadScale")
+	
+	if hts then hts.Value = height end
+	if ws then ws.Value = width end
+	if ds then ds.Value = depth end
+	if hs then hs.Value = head end
+end
+
+addcmd("scale", {"bodyscale"}, function(args, speaker)
+	if not r15(speaker) then
+		notify("Scale Error", "Scaling features only work on R15 rigs!")
+		return
+	end
+	local height = args[1] and tonumber(args[1]) or 1
+	local width = args[2] and tonumber(args[2]) or 1
+	local depth = args[3] and tonumber(args[3]) or 1
+	local head = args[4] and tonumber(args[4]) or 1
+	
+	setR15Scale(height, width, depth, head)
+end)
+
+addcmd("tall", {}, function(args, speaker)
+	if not r15(speaker) then
+		notify("Scale Error", "Scaling features only work on R15 rigs!")
+		return
+	end
+	setR15Scale(2.5, 1, 1, 1)
+end)
+
+addcmd("fat", {}, function(args, speaker)
+	if not r15(speaker) then
+		notify("Scale Error", "Scaling features only work on R15 rigs!")
+		return
+	end
+	setR15Scale(1, 2.0, 2.0, 1)
+end)
+
+addcmd("thin", {}, function(args, speaker)
+	if not r15(speaker) then
+		notify("Scale Error", "Scaling features only work on R15 rigs!")
+		return
+	end
+	setR15Scale(1.5, 0.5, 0.5, 1)
+end)
+
+addcmd("flat", {}, function(args, speaker)
+	if not r15(speaker) then
+		notify("Scale Error", "Scaling features only work on R15 rigs!")
+		return
+	end
+	setR15Scale(1.5, 1.5, 0.1, 1)
+end)
+
+addcmd("normal", {"normalscale"}, function(args, speaker)
+	if not r15(speaker) then
+		notify("Scale Error", "Scaling features only work on R15 rigs!")
+		return
+	end
+	setR15Scale(1, 1, 1, 1)
 end)
 
 local freezingua = nil
@@ -13764,10 +14174,10 @@ task.spawn(function()
     task.wait()
     pcall(function()
         Credits:TweenPosition(UDim2.new(0, 0, 0.9, 0), "Out", "Quart", 0.2)
-        Logo:TweenSizeAndPosition(UDim2.new(0, 175, 0, 175), UDim2.new(0, 37, 0, 45), "Out", "Quart", 0.3)
+        Logo:TweenSizeAndPosition(UDim2.new(0, 200, 0, 50), UDim2.new(0, 25, 0, 60), "Out", "Quart", 0.3)
         task.wait(1)
         local OutInfo = TweenInfo.new(1.6809, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, false, 0)
-        TweenService:Create(Logo, OutInfo, {ImageTransparency = 1}):Play()
+        TweenService:Create(Logo, OutInfo, {TextTransparency = 1}):Play()
         TweenService:Create(IntroBackground, OutInfo, {BackgroundTransparency = 1}):Play()
         Credits:TweenPosition(UDim2.new(0, 0, 0.9, 30), "Out", "Quart", 0.2)
         task.wait(0.2)
