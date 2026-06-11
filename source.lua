@@ -5364,6 +5364,7 @@ for i = 1, #CMDs do
 	end
 end
 
+_cmdsBuilt = true
 IndexContents("", true)
 
 function checkTT()
@@ -5617,14 +5618,53 @@ function execCmd(cmdStr,speaker,store)
 	end)
 end	
 
-function addcmd(name,alias,func,plgn)
-	cmds[#cmds+1]=
+-- Tracks whether the initial CMDsF list has been built yet
+local _cmdsBuilt = false
+
+local function _registerCmdListEntry(name, aliasTable, desc)
+	if not _cmdsBuilt then return end
+	if not Example or not CMDsF or not cmdListLayout then return end
+	
+	-- Build display text: name + aliases
+	local displayNames = {name}
+	if aliasTable then
+		for _, a in ipairs(aliasTable) do
+			table.insert(displayNames, a)
+		end
+	end
+	local displayText = table.concat(displayNames, " / ")
+	
+	local newcmd = Example:Clone()
+	newcmd.Parent = CMDsF
+	newcmd.Visible = false
+	newcmd.Text = displayText
+	newcmd.Name = "CMD"
+	table.insert(text1, newcmd)
+	
+	local tooltipTitle = displayText
+	local tooltipDesc = desc or ("Command: " .. name)
+	newcmd:SetAttribute("Title", tooltipTitle)
+	newcmd:SetAttribute("Desc", tooltipDesc)
+	newcmd.MouseButton1Down:Connect(function()
+		if not IsOnMobile and newcmd.Visible and newcmd.TextTransparency == 0 then
+			local currentText = Cmdbar.Text
+			Cmdbar:CaptureFocus()
+			autoComplete(name, currentText)
+			maximizeHolder()
+		end
+	end)
+end
+
+function addcmd(name, alias, func, plgn, desc)
+	cmds[#cmds+1] =
 		{
 			NAME=name;
 			ALIAS=alias or {};
 			FUNC=func;
 			PLUGIN=plgn;
 		}
+	-- Auto-register into the visible command list if list is already built
+	_registerCmdListEntry(name, alias, desc)
 end
 
 function removecmd(cmd)
@@ -13219,7 +13259,7 @@ addcmd("neonrig", {"neonchar"}, function(args, speaker)
 		v.Material = Enum.Material.Neon
 		v.Color = color
 	end
-end)
+end, nil, "Makes your character emit neon glow. Optionally provide a hex color (e.g. FF00FF)")
 
 addcmd("unneonrig", {"unneonchar"}, function(args, speaker)
 	for part, orig in pairs(neonRigOriginals) do
@@ -13230,7 +13270,7 @@ addcmd("unneonrig", {"unneonchar"}, function(args, speaker)
 		end
 	end
 	neonRigOriginals = {}
-end)
+end, nil, "Restores your character's original materials and colors after neonrig")
 
 addcmd("rainbowrig", {"rainbowchar"}, function(args, speaker)
 	if rainbowRigActive then return end
@@ -13251,7 +13291,7 @@ addcmd("rainbowrig", {"rainbowchar"}, function(args, speaker)
 			v.Color = color
 		end
 	end)
-end)
+end, nil, "Cycles your character through a rainbow neon color spectrum every frame")
 
 addcmd("unrainbowrig", {"unrainbowchar"}, function(args, speaker)
 	rainbowRigActive = false
@@ -13268,7 +13308,7 @@ addcmd("unrainbowrig", {"unrainbowchar"}, function(args, speaker)
 		end
 	end
 	neonRigOriginals = {}
-end)
+end, nil, "Stops the rainbow rig effect and restores original appearance")
 
 addcmd("glitchrig", {"glitchchar"}, function(args, speaker)
 	if glitchRigConnection then return end
@@ -13290,7 +13330,7 @@ addcmd("glitchrig", {"glitchchar"}, function(args, speaker)
 			end
 		end
 	end)
-end)
+end, nil, "Glitches your character joints with random rotations every frame (R6 & R15)")
 
 addcmd("unglitchrig", {"unglitchchar"}, function(args, speaker)
 	if glitchRigConnection then
@@ -13305,7 +13345,7 @@ addcmd("unglitchrig", {"unglitchchar"}, function(args, speaker)
 			end
 		end
 	end
-end)
+end, nil, "Stops the glitch effect and resets all joint transforms to normal")
 
 addcmd("ragdoll", {}, function(args, speaker)
 	if isRagdolled then return end
@@ -13349,7 +13389,7 @@ addcmd("ragdoll", {}, function(args, speaker)
 			end
 		end
 	end
-end)
+end, nil, "Enables BallSocket ragdoll physics on your character joints (R6 & R15)")
 
 addcmd("unragdoll", {}, function(args, speaker)
 	if not isRagdolled then return end
@@ -13374,7 +13414,7 @@ addcmd("unragdoll", {}, function(args, speaker)
 	ragdollConstraints = {}
 	ragdollAttachments = {}
 	ragdollMotors = {}
-end)
+end, nil, "Removes ragdoll constraints and restores normal joint motor control")
 
 local function performFlip(direction)
 	if flipping then return end
@@ -13410,11 +13450,11 @@ end
 
 addcmd("backflip", {}, function(args, speaker)
 	task.spawn(performFlip, "back")
-end)
+end, nil, "Performs a procedural backflip animation on your character")
 
 addcmd("frontflip", {}, function(args, speaker)
 	task.spawn(performFlip, "front")
-end)
+end, nil, "Performs a procedural frontflip animation on your character")
 
 addcmd("sway", {"breathinganimation"}, function(args, speaker)
 	if swayConnection then return end
@@ -13434,7 +13474,7 @@ addcmd("sway", {"breathinganimation"}, function(args, speaker)
 			end
 		end
 	end)
-end)
+end, nil, "Adds a subtle breathing / swaying animation to your character joints")
 
 addcmd("unsway", {"unbreathinganimation"}, function(args, speaker)
 	if swayConnection then
@@ -13449,7 +13489,7 @@ addcmd("unsway", {"unbreathinganimation"}, function(args, speaker)
 			end
 		end
 	end
-end)
+end, nil, "Stops the sway breathing animation and resets joint transforms")
 
 local function setR15Scale(height, width, depth, head)
 	local char = Players.LocalPlayer.Character
@@ -13478,7 +13518,7 @@ addcmd("scale", {"bodyscale"}, function(args, speaker)
 	local head = args[4] and tonumber(args[4]) or 1
 	
 	setR15Scale(height, width, depth, head)
-end)
+end, nil, "R15 only: Sets body scale. Args: scale [height] [width] [depth] [head]")
 
 addcmd("tall", {}, function(args, speaker)
 	if not r15(speaker) then
@@ -13486,7 +13526,7 @@ addcmd("tall", {}, function(args, speaker)
 		return
 	end
 	setR15Scale(2.5, 1, 1, 1)
-end)
+end, nil, "R15 only: Makes your character very tall (height scale 2.5x)")
 
 addcmd("fat", {}, function(args, speaker)
 	if not r15(speaker) then
@@ -13494,7 +13534,7 @@ addcmd("fat", {}, function(args, speaker)
 		return
 	end
 	setR15Scale(1, 2.0, 2.0, 1)
-end)
+end, nil, "R15 only: Makes your character very wide and fat (width & depth 2x)")
 
 addcmd("thin", {}, function(args, speaker)
 	if not r15(speaker) then
@@ -13502,7 +13542,7 @@ addcmd("thin", {}, function(args, speaker)
 		return
 	end
 	setR15Scale(1.5, 0.5, 0.5, 1)
-end)
+end, nil, "R15 only: Makes your character tall and slim")
 
 addcmd("flat", {}, function(args, speaker)
 	if not r15(speaker) then
@@ -13510,7 +13550,7 @@ addcmd("flat", {}, function(args, speaker)
 		return
 	end
 	setR15Scale(1.5, 1.5, 0.1, 1)
-end)
+end, nil, "R15 only: Makes your character very flat/thin in depth")
 
 addcmd("normal", {"normalscale"}, function(args, speaker)
 	if not r15(speaker) then
@@ -13518,7 +13558,7 @@ addcmd("normal", {"normalscale"}, function(args, speaker)
 		return
 	end
 	setR15Scale(1, 1, 1, 1)
-end)
+end, nil, "R15 only: Resets all body scale values back to normal (1, 1, 1, 1)")
 
 local freezingua = nil
 frozenParts = {}
