@@ -14227,3 +14227,1713 @@ task.spawn(function()
     IntroBackground:Destroy()
     minimizeHolder()
 end)
+
+-- ═══════════════════════════════════════════════════════════
+-- NoBANS Yeid 1.0v — Extended Command Pack (Part 1/2)
+-- ═══════════════════════════════════════════════════════════
+
+-- 1. Invisible
+addcmd("invisible",{"invis"},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") and p.Name~="HumanoidRootPart" then p.Transparency=1 end
+		if p:IsA("Decal") then p.Transparency=1 end
+	end
+end,nil,"Makes your character invisible (client-side)")
+
+-- 2. Visible
+addcmd("visible",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.Transparency=0 end
+		if p:IsA("Decal") then p.Transparency=0 end
+	end
+end,nil,"Restores your character to fully visible")
+
+-- 3. Ghost
+addcmd("ghost",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") and p.Name~="HumanoidRootPart" then p.Transparency=0.6 end
+	end
+end,nil,"Makes your character semi-transparent like a ghost")
+
+-- 4. Headless
+addcmd("headless",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChild("Head")
+	if h then h.Size=Vector3.new(0.001,0.001,0.001);h.Transparency=1 end
+end,nil,"Hides your head (headless horseman look)")
+
+-- 5. Unheadless
+addcmd("unheadless",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChild("Head")
+	if h then h.Size=Vector3.new(2,1,1);h.Transparency=0 end
+end,nil,"Restores your head after headless command")
+
+-- 6. Noclip
+local _noclipConn=nil
+addcmd("noclip",{"nc"},function(a,s)
+	if _noclipConn then return end
+	_noclipConn=RunService.Stepped:Connect(function()
+		local c=s.Character;if not c then return end
+		for _,p in ipairs(c:GetDescendants()) do
+			if p:IsA("BasePart") then p.CanCollide=false end
+		end
+	end)
+end,nil,"Walk through walls — disables character collision")
+
+-- 7. Clip
+addcmd("clip",{"unnoclip"},function(a,s)
+	if _noclipConn then _noclipConn:Disconnect();_noclipConn=nil end
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.CanCollide=true end
+	end
+end,nil,"Re-enables collision after noclip")
+
+-- 8. Spin
+local _spinConn=nil
+addcmd("spin",{},function(a,s)
+	if _spinConn then return end
+	local spd=tonumber(a[1]) or 8
+	_spinConn=RunService.RenderStepped:Connect(function()
+		local c=s.Character;local r=c and c:FindFirstChild("HumanoidRootPart")
+		if r then r.CFrame=r.CFrame*CFrame.Angles(0,math.rad(spd),0) end
+	end)
+end,nil,"Spins your character continuously. Optional speed arg")
+
+-- 9. Unspin
+addcmd("unspin",{},function(a,s)
+	if _spinConn then _spinConn:Disconnect();_spinConn=nil end
+end,nil,"Stops the spin command")
+
+-- 10. Fling
+addcmd("fling",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.AssemblyLinearVelocity=Vector3.new(math.random(-250,250),250,math.random(-250,250)) end
+end,nil,"Flings your character into the air with a random force")
+
+-- 11. God
+addcmd("god",{"invincible"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.MaxHealth=math.huge;h.Health=math.huge end
+end,nil,"Sets your health to infinite so you cannot die")
+
+-- 12. Ungod
+addcmd("ungod",{"uninvincible"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.MaxHealth=100;h.Health=100 end
+end,nil,"Resets your health back to 100")
+
+-- 13. Freeze self
+addcmd("freeze",{"freezeme"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.Anchored=true end
+end,nil,"Anchors you in place so you cannot move")
+
+-- 14. Unfreeze self
+addcmd("unfreeze",{"melt"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.Anchored=false end
+end,nil,"Un-anchors you so you can move again")
+
+-- 15. Suicide
+addcmd("suicide",{"die","killyourself"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.Health=0 end
+end,nil,"Kills your own character instantly")
+
+-- 16. Superjump
+addcmd("superjump",{"sjump"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.JumpPower=tonumber(a[1]) or 250 end
+end,nil,"Sets jump power very high. Optional power arg")
+
+-- 17. Normaljump
+addcmd("normaljump",{"unjump"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.JumpPower=50 end
+end,nil,"Resets jump power to default (50)")
+
+-- 18. Sit
+addcmd("sit",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.Sit=true end
+end,nil,"Forces your character to sit")
+
+-- 19. Seizure
+local _seizureConn=nil
+addcmd("seizure",{},function(a,s)
+	if _seizureConn then return end
+	_seizureConn=RunService.RenderStepped:Connect(function()
+		local c=s.Character;if not c then return end
+		for _,v in ipairs(c:GetDescendants()) do
+			if v:IsA("Motor6D") then
+				v.Transform=CFrame.Angles(math.random(-314,314)/100,math.random(-314,314)/100,math.random(-314,314)/100)
+			end
+		end
+	end)
+end,nil,"Violently twitches all your character joints every frame")
+
+-- 20. Unseizure
+addcmd("unseizure",{},function(a,s)
+	if _seizureConn then _seizureConn:Disconnect();_seizureConn=nil end
+	local c=s.Character;if not c then return end
+	for _,v in ipairs(c:GetDescendants()) do if v:IsA("Motor6D") then v.Transform=CFrame.new() end end
+end,nil,"Stops the seizure animation")
+
+-- 21. Zoom / FOV
+addcmd("zoom",{"fov"},function(a,s)
+	workspace.CurrentCamera.FieldOfView=math.clamp(tonumber(a[1]) or 70,1,180)
+end,nil,"Sets camera field of view. Usage: zoom [1-180]")
+
+-- 22. Normalzoom
+addcmd("normalzoom",{"normalfov"},function(a,s)
+	workspace.CurrentCamera.FieldOfView=70
+end,nil,"Resets camera FOV to default (70)")
+
+-- 23. Gravity
+addcmd("gravity",{"grav"},function(a,s)
+	workspace.Gravity=tonumber(a[1]) or 50
+end,nil,"Sets workspace gravity. Normal = 196.2")
+
+-- 24. Normal gravity
+addcmd("normalgravity",{"ungravity"},function(a,s)
+	workspace.Gravity=196.2
+end,nil,"Resets gravity to the default Roblox value (196.2)")
+
+-- 25. Low gravity
+addcmd("lowgravity",{"moon"},function(a,s)
+	workspace.Gravity=30
+end,nil,"Sets gravity very low like the moon")
+
+-- 26. Zero gravity
+addcmd("zerogravity",{"space","nogravity"},function(a,s)
+	workspace.Gravity=0
+end,nil,"Sets gravity to zero (floating/space mode)")
+
+-- 27. Daytime
+addcmd("day",{"daytime"},function(a,s)
+	game:GetService("Lighting").TimeOfDay="12:00:00"
+end,nil,"Sets the time to noon (daytime)")
+
+-- 28. Night
+addcmd("night",{"nighttime"},function(a,s)
+	game:GetService("Lighting").TimeOfDay="00:00:00"
+end,nil,"Sets the time to midnight (nighttime)")
+
+-- 29. Darkroom
+addcmd("darkroom",{},function(a,s)
+	local L=game:GetService("Lighting")
+	L.Brightness=0;L.Ambient=Color3.new(0,0,0);L.OutdoorAmbient=Color3.new(0,0,0)
+end,nil,"Darkens the scene to near-black lighting")
+
+-- 30. Undarkroom
+addcmd("undarkroom",{},function(a,s)
+	local L=game:GetService("Lighting")
+	L.Brightness=1;L.Ambient=Color3.fromRGB(127,127,127);L.OutdoorAmbient=Color3.fromRGB(127,127,127)
+end,nil,"Restores lighting to default values")
+
+-- 31. Fog
+addcmd("fog",{"foggy"},function(a,s)
+	local L=game:GetService("Lighting")
+	L.FogEnd=tonumber(a[1]) or 100;L.FogStart=0;L.FogColor=Color3.fromRGB(200,200,200)
+end,nil,"Adds thick fog. Optional distance arg")
+
+-- 32. Nofog
+addcmd("nofog",{"clearfog"},function(a,s)
+	game:GetService("Lighting").FogEnd=100000
+end,nil,"Removes fog from the scene")
+
+-- 33. Explode at position
+addcmd("explode",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if not r then return end
+	local e=Instance.new("Explosion")
+	e.Position=r.Position;e.BlastRadius=tonumber(a[1]) or 12
+	e.BlastPressure=tonumber(a[2]) or 500000;e.DestroyJointRadiusPercent=0;e.Parent=workspace
+end,nil,"Creates an explosion at your position. Args: explode [radius] [pressure]")
+
+-- 34. Trail
+local _trailObj=nil
+addcmd("trail",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if not r or _trailObj then return end
+	local a0=Instance.new("Attachment");a0.Position=Vector3.new(0,1,0);a0.Parent=r
+	local a1=Instance.new("Attachment");a1.Position=Vector3.new(0,-1,0);a1.Parent=r
+	_trailObj=Instance.new("Trail")
+	_trailObj.Attachment0=a0;_trailObj.Attachment1=a1;_trailObj.Lifetime=0.8
+	_trailObj.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.fromRGB(0,200,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(255,0,200))})
+	_trailObj.Parent=r
+end,nil,"Adds a colorful rainbow trail to your character")
+
+-- 35. Notrail
+addcmd("notrail",{"untrail"},function(a,s)
+	if _trailObj then _trailObj:Destroy();_trailObj=nil end
+end,nil,"Removes the trail from your character")
+
+-- 36. Forcefield
+addcmd("ff",{"forcefield","shield"},function(a,s)
+	local c=s.Character;if c then Instance.new("ForceField").Parent=c end
+end,nil,"Gives your character a ForceField that blocks explosions")
+
+-- 37. No forcefield
+addcmd("noff",{"noforcefield"},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,v in ipairs(c:GetChildren()) do if v:IsA("ForceField") then v:Destroy() end end
+end,nil,"Removes any ForceField from your character")
+
+-- 38. List players
+addcmd("listplayers",{"who","players"},function(a,s)
+	local names={}
+	for _,p in ipairs(Players:GetPlayers()) do table.insert(names,p.Name) end
+	notify("Players Online",table.concat(names,", "))
+end,nil,"Lists all current players in a notification")
+
+-- 39. Server time
+addcmd("servertime",{"stime"},function(a,s)
+	notify("Server Time",string.format("Running for %.0f seconds",workspace.DistributedGameTime))
+end,nil,"Shows how long the current server has been running")
+
+-- 40. My position
+addcmd("mypos",{"copypos","getpos"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then local p=r.Position;notify("Position",string.format("X:%.1f Y:%.1f Z:%.1f",p.X,p.Y,p.Z)) end
+end,nil,"Shows your current XYZ world position")
+
+-- 41. Spawn platform under feet
+addcmd("platform",{"plat"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if not r then return end
+	local p=Instance.new("Part");p.Size=Vector3.new(12,0.4,12);p.Anchored=true
+	p.Position=r.Position-Vector3.new(0,3,0);p.Material=Enum.Material.SmoothPlastic
+	p.BrickColor=BrickColor.new("Bright blue");p.Parent=workspace
+	game:GetService("Debris"):AddItem(p,tonumber(a[1]) or 10)
+end,nil,"Spawns a platform under you. Optional lifetime arg (default 10s)")
+
+-- 42. Remove hats / accessories
+addcmd("nohats",{"clearhats"},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,v in ipairs(c:GetChildren()) do if v:IsA("Accessory") or v:IsA("Hat") then v:Destroy() end end
+end,nil,"Removes all accessories and hats from your character")
+
+-- 43. Ambient color
+addcmd("ambient",{},function(a,s)
+	game:GetService("Lighting").Ambient=Color3.fromRGB(tonumber(a[1]) or 128,tonumber(a[2]) or 128,tonumber(a[3]) or 128)
+end,nil,"Sets ambient light. Args: ambient [R] [G] [B]")
+
+-- 44. Rainbow ambient
+local _ambConn=nil
+addcmd("rainbowambient",{},function(a,s)
+	if _ambConn then return end
+	_ambConn=RunService.RenderStepped:Connect(function()
+		game:GetService("Lighting").Ambient=Color3.fromHSV((tick()*0.2)%1,0.7,1)
+	end)
+end,nil,"Cycles the ambient light through rainbow colors")
+
+-- 45. Unrainbowambient
+addcmd("unrainbowambient",{},function(a,s)
+	if _ambConn then _ambConn:Disconnect();_ambConn=nil end
+	game:GetService("Lighting").Ambient=Color3.fromRGB(127,127,127)
+end,nil,"Stops the rainbow ambient effect")
+
+-- 46. Bighead
+addcmd("bighead",{},function(a,s)
+	local c=s.Character;if not c then return end
+	local hs=c:FindFirstChildOfClass("Humanoid") and c:FindFirstChildOfClass("Humanoid"):FindFirstChild("HeadScale")
+	if hs then hs.Value=3 else local h=c:FindFirstChild("Head");if h then h.Size=Vector3.new(6,3,3) end end
+end,nil,"Makes your head very large (R15 uses HeadScale, R6 resizes directly)")
+
+-- 47. Smallhead
+addcmd("smallhead",{},function(a,s)
+	local c=s.Character;if not c then return end
+	local hs=c:FindFirstChildOfClass("Humanoid") and c:FindFirstChildOfClass("Humanoid"):FindFirstChild("HeadScale")
+	if hs then hs.Value=0.25 else local h=c:FindFirstChild("Head");if h then h.Size=Vector3.new(0.4,0.2,0.2) end end
+end,nil,"Makes your head very small (R15 uses HeadScale, R6 resizes directly)")
+
+-- 48. Timescale (speed up clock)
+local _timeConn=nil
+addcmd("timescale",{"clockspeed"},function(a,s)
+	local spd=tonumber(a[1]) or 4
+	if _timeConn then _timeConn:Disconnect() end
+	_timeConn=RunService.RenderStepped:Connect(function(dt)
+		local L=game:GetService("Lighting")
+		L.ClockTime=(L.ClockTime+dt*spd*4)%24
+	end)
+end,nil,"Speeds up the in-game clock. Args: timescale [speed]")
+
+-- 49. Stop timescale
+addcmd("stoptimescale",{},function(a,s)
+	if _timeConn then _timeConn:Disconnect();_timeConn=nil end
+end,nil,"Stops the timescale clock effect")
+
+-- 50. Teleport to coords
+addcmd("goto",{"tpcoords"},function(a,s)
+	local x,y,z=tonumber(a[1]),tonumber(a[2]),tonumber(a[3])
+	if not (x and y and z) then notify("GoTo","Usage: goto [X] [Y] [Z]");return end
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=CFrame.new(x,y,z) end
+end,nil,"Teleports you to XYZ coordinates. Usage: goto [X] [Y] [Z]")
+
+
+-- ═══════════════════════════════════════════════════════════
+-- NoBANS Yeid 1.0v — Extended Command Pack (Part 2/2)
+-- ═══════════════════════════════════════════════════════════
+
+-- 51. Floaty (constant upward force)
+local _floatConn=nil
+addcmd("floaty",{"float"},function(a,s)
+	if _floatConn then return end
+	_floatConn=RunService.RenderStepped:Connect(function()
+		local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+		if r then r.AssemblyLinearVelocity=Vector3.new(r.AssemblyLinearVelocity.X,10,r.AssemblyLinearVelocity.Z) end
+	end)
+end,nil,"Applies constant upward force, making you float slowly")
+
+-- 52. Unfloaty
+addcmd("unfloaty",{"unfloat"},function(a,s)
+	if _floatConn then _floatConn:Disconnect();_floatConn=nil end
+end,nil,"Stops the floaty upward force effect")
+
+-- 53. Bounce (jump automatically)
+local _bounceConn=nil
+addcmd("bounce",{},function(a,s)
+	if _bounceConn then return end
+	_bounceConn=RunService.Heartbeat:Connect(function()
+		local c=s.Character
+		local h=c and c:FindFirstChildOfClass("Humanoid")
+		if h and h.FloorMaterial~=Enum.Material.Air then h:ChangeState(Enum.HumanoidStateType.Jumping) end
+	end)
+end,nil,"Auto-jumps your character continuously for a bouncing effect")
+
+-- 54. Unbounce
+addcmd("unbounce",{},function(a,s)
+	if _bounceConn then _bounceConn:Disconnect();_bounceConn=nil end
+end,nil,"Stops the auto-bounce jumping")
+
+-- 55. Speed (walkspeed)
+addcmd("speed",{"ws"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.WalkSpeed=tonumber(a[1]) or 50 end
+end,nil,"Sets your walk speed. Usage: speed [value]")
+
+-- 56. Normal speed
+addcmd("normalspeed",{"unspeed"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.WalkSpeed=16 end
+end,nil,"Resets walk speed to default (16)")
+
+-- 57. Superfast
+addcmd("superfast",{"fast","vfast"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.WalkSpeed=200 end
+end,nil,"Sets your walk speed to 200 (very fast)")
+
+-- 58. Slowmo (slow walk speed)
+addcmd("slowmo",{"slow"},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.WalkSpeed=2 end
+end,nil,"Sets your walk speed to 2 (very slow)")
+
+-- 59. Change team color
+addcmd("teamcolor",{},function(a,s)
+	local r=tonumber(a[1]) or 255;local g=tonumber(a[2]) or 0;local b=tonumber(a[3]) or 0
+	local t=s.Team;if t then t.TeamColor=BrickColor.new(Color3.fromRGB(r,g,b)) end
+end,nil,"Changes your team's color. Args: teamcolor [R] [G] [B]")
+
+-- 60. Glow (point light on character)
+addcmd("glow",{},function(a,s)
+	local c=s.Character;if not c then return end
+	local r=c:FindFirstChild("HumanoidRootPart");if not r then return end
+	if r:FindFirstChild("GlowLight") then return end
+	local pl=Instance.new("PointLight")
+	pl.Name="GlowLight";pl.Range=tonumber(a[1]) or 20
+	pl.Brightness=5;pl.Color=Color3.fromRGB(0,200,255);pl.Parent=r
+end,nil,"Adds a glowing point light to your character. Optional range arg")
+
+-- 61. Noglow
+addcmd("noglow",{"unglow"},function(a,s)
+	local c=s.Character;if not c then return end
+	local r=c:FindFirstChild("HumanoidRootPart");if not r then return end
+	local pl=r:FindFirstChild("GlowLight");if pl then pl:Destroy() end
+end,nil,"Removes the glow point light from your character")
+
+-- 62. Rainbow glow
+local _rgConn=nil
+addcmd("rainbowglow",{},function(a,s)
+	if _rgConn then return end
+	local c=s.Character;if not c then return end
+	local r=c:FindFirstChild("HumanoidRootPart");if not r then return end
+	local pl=Instance.new("PointLight");pl.Name="RainbowGlow";pl.Range=25;pl.Brightness=6;pl.Parent=r
+	_rgConn=RunService.RenderStepped:Connect(function()
+		if pl and pl.Parent then pl.Color=Color3.fromHSV((tick()*0.4)%1,1,1) end
+	end)
+end,nil,"Cycles a point light color through rainbow on your character")
+
+-- 63. Unrainbowglow
+addcmd("unrainbowglow",{},function(a,s)
+	if _rgConn then _rgConn:Disconnect();_rgConn=nil end
+	local c=s.Character;local r=c and c:FindFirstChild("HumanoidRootPart")
+	if r then local pl=r:FindFirstChild("RainbowGlow");if pl then pl:Destroy() end end
+end,nil,"Stops the rainbow glow light effect")
+
+-- 64. Outline (highlight self)
+addcmd("outline",{"selfhl"},function(a,s)
+	local c=s.Character;if not c then return end
+	if c:FindFirstChild("SelfHighlight") then return end
+	local hl=Instance.new("Highlight")
+	hl.Name="SelfHighlight";hl.FillTransparency=0.6
+	hl.OutlineColor=Color3.fromRGB(0,255,200);hl.FillColor=Color3.fromRGB(0,100,255)
+	hl.Parent=c
+end,nil,"Applies a Highlight outline to your own character")
+
+-- 65. Nooutline
+addcmd("nooutline",{"noselfhl"},function(a,s)
+	local c=s.Character;if not c then return end
+	local hl=c:FindFirstChild("SelfHighlight");if hl then hl:Destroy() end
+end,nil,"Removes the Highlight outline from your character")
+
+-- 66. Part rain (spawn falling parts above)
+addcmd("partrain",{"rain"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if not r then return end
+	local count=tonumber(a[1]) or 30
+	for i=1,count do
+		task.spawn(function()
+			local p=Instance.new("Part")
+			p.Size=Vector3.new(1,1,1);p.BrickColor=BrickColor.Random()
+			p.Material=Enum.Material.Neon
+			p.Position=r.Position+Vector3.new(math.random(-20,20),30,math.random(-20,20))
+			p.Parent=workspace
+			game:GetService("Debris"):AddItem(p,8)
+		end)
+	end
+end,nil,"Spawns falling neon parts above you. Optional count arg")
+
+-- 67. Clear parts (remove non-character parts spawned)
+addcmd("clearparts",{},function(a,s)
+	for _,v in ipairs(workspace:GetChildren()) do
+		if v:IsA("Part") and not v.Anchored and v.Name=="Part" then v:Destroy() end
+	end
+end,nil,"Removes all loose unanchored Parts named 'Part' from workspace")
+
+-- 68. Firework (launch colorful parts upward)
+addcmd("firework",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if not r then return end
+	for i=1,20 do
+		task.spawn(function()
+			local p=Instance.new("Part");p.Size=Vector3.new(0.5,0.5,0.5)
+			p.BrickColor=BrickColor.Random();p.Material=Enum.Material.Neon
+			p.Position=r.Position;p.Parent=workspace
+			p.AssemblyLinearVelocity=Vector3.new(math.random(-40,40),math.random(30,80),math.random(-40,40))
+			game:GetService("Debris"):AddItem(p,4)
+		end)
+	end
+end,nil,"Launches colorful neon parts upward like a firework")
+
+-- 69. Music (play audio in workspace)
+addcmd("music",{"playsound"},function(a,s)
+	if not a[1] then notify("Music","Usage: music [assetId]");return end
+	local id=a[1]:match("%d+") or a[1]
+	local existing=workspace:FindFirstChild("IY_Music")
+	if existing then existing:Destroy() end
+	local sound=Instance.new("Sound")
+	sound.Name="IY_Music";sound.SoundId="rbxassetid://"..id
+	sound.Looped=true;sound.Volume=0.5;sound.Parent=workspace;sound:Play()
+	notify("Music","Now playing: "..id)
+end,nil,"Plays music in the workspace. Usage: music [assetId]")
+
+-- 70. Stopmusic
+addcmd("stopmusic",{"nomusic"},function(a,s)
+	local m=workspace:FindFirstChild("IY_Music");if m then m:Destroy() end
+end,nil,"Stops and removes the currently playing music")
+
+-- 71. Volume
+addcmd("volume",{},function(a,s)
+	local m=workspace:FindFirstChild("IY_Music")
+	if m then m.Volume=math.clamp(tonumber(a[1]) or 0.5,0,10) end
+end,nil,"Sets music volume. Usage: volume [0-10]")
+
+-- 72. Pitch (set music pitch)
+addcmd("pitch",{},function(a,s)
+	local m=workspace:FindFirstChild("IY_Music")
+	if m then m.PlaybackSpeed=math.clamp(tonumber(a[1]) or 1,0.1,5) end
+end,nil,"Sets music pitch/speed. Usage: pitch [0.1-5]")
+
+-- 73. Billboard text above head
+addcmd("headtext",{"billboard"},function(a,s)
+	local c=s.Character;local head=c and c:FindFirstChild("Head")
+	if not head then return end
+	local old=head:FindFirstChild("IY_HeadBillboard");if old then old:Destroy() end
+	local bg=Instance.new("BillboardGui")
+	bg.Name="IY_HeadBillboard";bg.Size=UDim2.new(0,200,0,40)
+	bg.StudsOffset=Vector3.new(0,3,0);bg.AlwaysOnTop=true;bg.Parent=head
+	local lbl=Instance.new("TextLabel",bg)
+	lbl.Size=UDim2.new(1,0,1,0);lbl.BackgroundTransparency=1
+	lbl.Text=table.concat(a," ");lbl.TextColor3=Color3.fromRGB(255,220,0)
+	lbl.Font=Enum.Font.GothamBold;lbl.TextScaled=true
+end,nil,"Displays custom text above your head. Usage: headtext [text]")
+
+-- 74. Remove head text
+addcmd("noheadtext",{"nobillboard"},function(a,s)
+	local head=s.Character and s.Character:FindFirstChild("Head");if not head then return end
+	local bg=head:FindFirstChild("IY_HeadBillboard");if bg then bg:Destroy() end
+end,nil,"Removes the billboard text above your head")
+
+-- 75. Shrink character (R6)
+addcmd("shrink",{"tiny"},function(a,s)
+	local c=s.Character;if not c then return end
+	if r15(s) then
+		local hum=c:FindFirstChildOfClass("Humanoid")
+		if hum then
+			local v=hum:FindFirstChild("BodyHeightScale");if v then v.Value=0.3 end
+			local w=hum:FindFirstChild("BodyWidthScale");if w then w.Value=0.3 end
+			local d=hum:FindFirstChild("BodyDepthScale");if d then d.Value=0.3 end
+		end
+	else
+		for _,p in ipairs(c:GetDescendants()) do
+			if p:IsA("BasePart") then p.Size=p.Size*0.4 end
+		end
+	end
+end,nil,"Shrinks your character to a tiny size (R6 & R15 compatible)")
+
+-- 76. Grow / giant
+addcmd("giant",{"grow","huge"},function(a,s)
+	local c=s.Character;if not c then return end
+	if r15(s) then
+		local hum=c:FindFirstChildOfClass("Humanoid")
+		if hum then
+			local v=hum:FindFirstChild("BodyHeightScale");if v then v.Value=4 end
+			local w=hum:FindFirstChild("BodyWidthScale");if w then w.Value=3 end
+			local d=hum:FindFirstChild("BodyDepthScale");if d then d.Value=3 end
+		end
+	end
+end,nil,"Makes your character giant (R15 only, scales height x4 width x3)")
+
+-- 77. Particle effect on character
+addcmd("particles",{"sparks"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	if r:FindFirstChild("IY_ParticleEmitter") then return end
+	local pe=Instance.new("ParticleEmitter")
+	pe.Name="IY_ParticleEmitter";pe.Rate=50;pe.Speed=NumberRange.new(5,15)
+	pe.Lifetime=NumberRange.new(0.5,2);pe.SpreadAngle=Vector2.new(45,45)
+	pe.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.fromRGB(0,200,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(255,0,200))})
+	pe.LightEmission=1;pe.Parent=r
+end,nil,"Spawns colorful particles from your character")
+
+-- 78. No particles
+addcmd("noparticles",{"nosparks"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local pe=r:FindFirstChild("IY_ParticleEmitter");if pe then pe:Destroy() end
+end,nil,"Removes the particle emitter from your character")
+
+-- 79. Fire effect
+addcmd("fire",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	if r:FindFirstChild("IY_Fire") then return end
+	local f=Instance.new("Fire")
+	f.Name="IY_Fire";f.Size=tonumber(a[1]) or 5;f.Heat=25;f.Color=Color3.fromRGB(255,100,0)
+	f.SecondaryColor=Color3.fromRGB(255,200,0);f.Parent=r
+end,nil,"Adds a fire effect to your character. Optional size arg")
+
+-- 80. No fire
+addcmd("nofire",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local f=r:FindFirstChild("IY_Fire");if f then f:Destroy() end
+end,nil,"Removes the fire effect from your character")
+
+-- 81. Smoke
+addcmd("smoke",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	if r:FindFirstChild("IY_Smoke") then return end
+	local sm=Instance.new("Smoke")
+	sm.Name="IY_Smoke";sm.Size=tonumber(a[1]) or 3;sm.RiseVelocity=5;sm.Opacity=0.4
+	sm.Color=Color3.fromRGB(180,180,180);sm.Parent=r
+end,nil,"Adds a smoke effect to your character. Optional size arg")
+
+-- 82. Nosmoke
+addcmd("nosmoke",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local sm=r:FindFirstChild("IY_Smoke");if sm then sm:Destroy() end
+end,nil,"Removes the smoke effect from your character")
+
+-- 83. Sparkles
+addcmd("sparkles",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	if r:FindFirstChild("IY_Sparkles") then return end
+	local sp=Instance.new("Sparkles")
+	sp.Name="IY_Sparkles";sp.SparkleColor=Color3.fromRGB(0,200,255);sp.Parent=r
+end,nil,"Adds sparkles to your character")
+
+-- 84. Nosparkles
+addcmd("nosparkles",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local sp=r:FindFirstChild("IY_Sparkles");if sp then sp:Destroy() end
+end,nil,"Removes sparkles from your character")
+
+-- 85. Print workspace size
+addcmd("mapsize",{"workspaceinfo"},function(a,s)
+	local count=0;for _ in pairs(workspace:GetDescendants()) do count=count+1 end
+	notify("Map Info","Workspace descendants: "..count)
+end,nil,"Shows the total number of descendants in the workspace")
+
+-- 86. Screenshot notification
+addcmd("screenshot",{"snap"},function(a,s)
+	if CaptureService then
+		CaptureService:CaptureScreenshot(function(url)
+			notify("Screenshot","Saved: "..tostring(url))
+		end)
+	else
+		notify("Screenshot","CaptureService not available")
+	end
+end,nil,"Takes a screenshot using CaptureService")
+
+-- 87. Random BrickColor all parts
+addcmd("randomcolors",{"disco"},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.BrickColor=BrickColor.Random() end
+	end
+end,nil,"Sets every part of your character to a random color")
+
+-- 88. White character
+addcmd("whitechar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.BrickColor=BrickColor.new("White") end
+	end
+end,nil,"Sets all character parts to white")
+
+-- 89. Black character
+addcmd("blackchar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.BrickColor=BrickColor.new("Really black") end
+	end
+end,nil,"Sets all character parts to black")
+
+-- 90. Gold character
+addcmd("goldchar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.BrickColor=BrickColor.new("Bright yellow");p.Material=Enum.Material.SmoothPlastic end
+	end
+end,nil,"Sets all character parts to a gold/yellow color")
+
+-- 91. Stone character
+addcmd("stonechar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.BrickColor=BrickColor.new("Medium stone grey");p.Material=Enum.Material.SmoothPlastic end
+	end
+end,nil,"Sets all character parts to stone grey")
+
+-- 92. Color character custom hex
+addcmd("colorchar",{},function(a,s)
+	if not a[1] then notify("ColorChar","Usage: colorchar [hexcolor]");return end
+	local ok,col=pcall(Color3.fromHex,a[1])
+	if not ok then notify("ColorChar","Invalid hex color");return end
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.Color=col end
+	end
+end,nil,"Sets all character parts to a custom hex color. Usage: colorchar [hex]")
+
+-- 93. Remove all effects (fire/smoke/sparkles/particles/glow/trail)
+addcmd("cleareffects",{"cleaneffects"},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("Fire") or p:IsA("Smoke") or p:IsA("Sparkles") or p:IsA("ParticleEmitter") or p:IsA("PointLight") or p:IsA("Trail") then
+			p:Destroy()
+		end
+	end
+	if _trailObj then _trailObj=nil end
+end,nil,"Removes all fire, smoke, sparkles, particle, light and trail effects")
+
+-- 94. Body color random every frame
+local _bodyColorConn=nil
+addcmd("strobechar",{},function(a,s)
+	if _bodyColorConn then return end
+	_bodyColorConn=RunService.RenderStepped:Connect(function()
+		local c=s.Character;if not c then return end
+		local col=BrickColor.Random()
+		for _,p in ipairs(c:GetDescendants()) do if p:IsA("BasePart") then p.BrickColor=col end end
+	end)
+end,nil,"Strobes your character colors randomly every frame like a disco")
+
+-- 95. Stop strobe
+addcmd("unstrobechar",{},function(a,s)
+	if _bodyColorConn then _bodyColorConn:Disconnect();_bodyColorConn=nil end
+end,nil,"Stops the strobe character color effect")
+
+-- 96. Warp (teleport to random workspace part)
+addcmd("warp",{},function(a,s)
+	local parts={}
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and v.Name~="HumanoidRootPart" and not (s.Character and v:IsDescendantOf(s.Character)) then
+			table.insert(parts,v)
+		end
+	end
+	if #parts==0 then notify("Warp","No parts found");return end
+	local target=parts[math.random(1,#parts)]
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=target.CFrame*CFrame.new(0,3,0) end
+end,nil,"Teleports you to a random part in the workspace")
+
+-- 97. Char color from team
+addcmd("teamcolor",{"tcolor"},function(a,s)
+	local t=s.Team;if not t then notify("TeamColor","You are not on a team");return end
+	local col=t.TeamColor.Color
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do if p:IsA("BasePart") then p.Color=col end end
+end,nil,"Colors your character with your team's color")
+
+-- 98. Freeze all non-player parts in workspace
+addcmd("freezeworld",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not v.Anchored then
+			local isCharPart=false
+			for _,p in ipairs(Players:GetPlayers()) do
+				if p.Character and v:IsDescendantOf(p.Character) then isCharPart=true break end
+			end
+			if not isCharPart then v.Anchored=true end
+		end
+	end
+	notify("FreezeWorld","All non-player parts anchored")
+end,nil,"Anchors every non-character part in the workspace")
+
+-- 99. Unfreeze world
+addcmd("unfreezeworld",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and v.Anchored then
+			local isCharPart=false
+			for _,p in ipairs(Players:GetPlayers()) do
+				if p.Character and v:IsDescendantOf(p.Character) then isCharPart=true break end
+			end
+			if not isCharPart then v.Anchored=false end
+		end
+	end
+	notify("UnfreezeWorld","All non-player parts unanchored")
+end,nil,"Un-anchors all non-character parts previously frozen by freezeworld")
+
+-- 100. Serverinfo (show game/place details)
+addcmd("serverinfo",{"gameinfo"},function(a,s)
+	notify("Server Info",string.format("Place: %d | Job: %s | Players: %d/%d",
+		game.PlaceId,
+		game.JobId:sub(1,8).."...",
+		#Players:GetPlayers(),
+		Players.MaxPlayers
+	))
+end,nil,"Shows the current PlaceId, JobId prefix, and player count")
+
+
+-- ═══════════════════════════════════════════════════════════
+-- NoBANS Yeid 1.0v — Extended Command Pack (Part 3/4)
+-- ═══════════════════════════════════════════════════════════
+
+-- 101. Featherweight (very low mass feel)
+addcmd("featherweight",{"feather"},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.CustomPhysicalProperties=PhysicalProperties.new(0.01,0,0,0,0) end
+	end
+end,nil,"Sets character part density to near-zero for floaty physics")
+
+-- 102. Heavyweight
+addcmd("heavyweight",{"heavy"},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.CustomPhysicalProperties=PhysicalProperties.new(100,0.3,0.3,0,0) end
+	end
+end,nil,"Sets character part density to very heavy, hard to move")
+
+-- 103. Reset physics properties
+addcmd("resetphysics",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.CustomPhysicalProperties=PhysicalProperties.new(Enum.Material.SmoothPlastic) end
+	end
+end,nil,"Resets character part physics properties to default SmoothPlastic")
+
+-- 104. Anchor all character parts
+addcmd("anchorself",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do if p:IsA("BasePart") then p.Anchored=true end end
+end,nil,"Anchors every part of your character in place")
+
+-- 105. Unanchor all character parts
+addcmd("unanchorself",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do if p:IsA("BasePart") then p.Anchored=false end end
+end,nil,"Un-anchors every part of your character")
+
+-- 106. Jump boost (add upward velocity on jump)
+local _jumpBoostConn=nil
+addcmd("jumpboost",{},function(a,s)
+	if _jumpBoostConn then return end
+	local power=tonumber(a[1]) or 100
+	_jumpBoostConn=game:GetService("UserInputService").JumpRequest:Connect(function()
+		local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+		if r then r.AssemblyLinearVelocity=Vector3.new(r.AssemblyLinearVelocity.X,power,r.AssemblyLinearVelocity.Z) end
+	end)
+end,nil,"Boosts jump height on each jump press. Optional power arg")
+
+-- 107. Unjumpboost
+addcmd("unjumpboost",{},function(a,s)
+	if _jumpBoostConn then _jumpBoostConn:Disconnect();_jumpBoostConn=nil end
+end,nil,"Removes the jump boost effect")
+
+-- 108. Teleport up (rise in air)
+addcmd("rise",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=r.CFrame+Vector3.new(0,tonumber(a[1]) or 20,0) end
+end,nil,"Teleports you upward by a set amount. Optional distance arg")
+
+-- 109. Teleport forward
+addcmd("dash",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=r.CFrame*CFrame.new(0,0,-(tonumber(a[1]) or 30)) end
+end,nil,"Teleports you forward instantly. Optional distance arg")
+
+-- 110. Look at camera target
+addcmd("lookatcam",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	local cam=workspace.CurrentCamera
+	if r and cam then r.CFrame=CFrame.new(r.Position,cam.CFrame.Position) end
+end,nil,"Rotates your character to face the camera focus point")
+
+-- 111. Respawn character
+addcmd("respawn",{"reload"},function(a,s)
+	s:LoadCharacter()
+end,nil,"Forces your character to respawn immediately")
+
+-- 112. Copy a player's position
+addcmd("copyplrpos",{"goto2"},function(a,s)
+	if not a[1] then notify("CopyPlrPos","Usage: copyplrpos [player]");return end
+	for _,p in ipairs(getPlayer(a[1],s)) do
+		local pr=Players[p].Character and Players[p].Character:FindFirstChild("HumanoidRootPart")
+		local sr=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+		if pr and sr then sr.CFrame=pr.CFrame*CFrame.new(0,0,3) end
+	end
+end,nil,"Teleports you to a player's position. Usage: copyplrpos [player]")
+
+-- 113. Follow player
+local _followConn=nil
+addcmd("follow",{},function(a,s)
+	if not a[1] then notify("Follow","Usage: follow [player]");return end
+	if _followConn then _followConn:Disconnect() end
+	local targetName=a[1]
+	_followConn=RunService.Heartbeat:Connect(function()
+		local target=Players:FindFirstChild(targetName)
+		local tr=target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+		local sr=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+		if tr and sr then sr.CFrame=tr.CFrame*CFrame.new(0,0,4) end
+	end)
+end,nil,"Continuously teleports you to follow a player. Usage: follow [player]")
+
+-- 114. Unfollow
+addcmd("unfollow",{},function(a,s)
+	if _followConn then _followConn:Disconnect();_followConn=nil end
+end,nil,"Stops the follow command")
+
+-- 115. Orbit around player
+local _orbitConn=nil
+addcmd("orbit",{},function(a,s)
+	if _orbitConn then return end
+	local targetName=a[1]
+	local angle=0
+	_orbitConn=RunService.Heartbeat:Connect(function(dt)
+		local target=Players:FindFirstChild(targetName or "")
+		local tr=target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+		local sr=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+		if tr and sr then
+			angle=angle+dt*2
+			local radius=tonumber(a[2]) or 8
+			sr.CFrame=CFrame.new(tr.Position+Vector3.new(math.cos(angle)*radius,0,math.sin(angle)*radius),tr.Position)
+		end
+	end)
+end,nil,"Orbits your character around a player. Usage: orbit [player] [radius]")
+
+-- 116. Unorbit
+addcmd("unorbit",{},function(a,s)
+	if _orbitConn then _orbitConn:Disconnect();_orbitConn=nil end
+end,nil,"Stops the orbit command")
+
+-- 117. Look at player
+addcmd("lookat",{},function(a,s)
+	if not a[1] then return end
+	local target=Players:FindFirstChild(a[1])
+	local tr=target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+	local sr=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if tr and sr then sr.CFrame=CFrame.new(sr.Position,tr.Position) end
+end,nil,"Rotates your character to face another player. Usage: lookat [player]")
+
+-- 118. Stun (lock humanoid state)
+addcmd("stun",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h:ChangeState(Enum.HumanoidStateType.Seated) end
+end,nil,"Locks your humanoid in a seated/stunned state")
+
+-- 119. Unstun
+addcmd("unstun",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h:ChangeState(Enum.HumanoidStateType.Running) end
+end,nil,"Restores the humanoid state from stunned")
+
+-- 120. Swim in air
+addcmd("swimair",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h:ChangeState(Enum.HumanoidStateType.Swimming) end
+end,nil,"Forces your humanoid into swimming state mid-air")
+
+-- 121. Copy walkspeed from another player
+addcmd("matchspeed",{},function(a,s)
+	if not a[1] then return end
+	local target=Players:FindFirstChild(a[1])
+	local th=target and target.Character and target.Character:FindFirstChildOfClass("Humanoid")
+	local sh=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if th and sh then sh.WalkSpeed=th.WalkSpeed;notify("MatchSpeed","Speed: "..th.WalkSpeed) end
+end,nil,"Copies another player's walk speed. Usage: matchspeed [player]")
+
+-- 122. Alarm sound
+addcmd("alarm",{},function(a,s)
+	local snd=Instance.new("Sound",workspace)
+	snd.SoundId="rbxassetid://9120217470";snd.Volume=1;snd:Play()
+	game:GetService("Debris"):AddItem(snd,8)
+end,nil,"Plays an alarm sound in the workspace")
+
+-- 123. Honk sound
+addcmd("honk",{},function(a,s)
+	local snd=Instance.new("Sound",workspace)
+	snd.SoundId="rbxassetid://9120194220";snd.Volume=1;snd:Play()
+	game:GetService("Debris"):AddItem(snd,4)
+end,nil,"Plays a car honk sound in the workspace")
+
+-- 124. Billboard on every player
+addcmd("globaltext",{},function(a,s)
+	local txt=table.concat(a," ")
+	for _,p in ipairs(Players:GetPlayers()) do
+		local head=p.Character and p.Character:FindFirstChild("Head")
+		if head and not head:FindFirstChild("IY_GlobalText") then
+			local bg=Instance.new("BillboardGui",head)
+			bg.Name="IY_GlobalText";bg.Size=UDim2.new(0,160,0,30)
+			bg.StudsOffset=Vector3.new(0,2.5,0);bg.AlwaysOnTop=true
+			local lbl=Instance.new("TextLabel",bg)
+			lbl.Size=UDim2.new(1,0,1,0);lbl.BackgroundTransparency=1
+			lbl.Text=txt;lbl.Font=Enum.Font.GothamBold
+			lbl.TextColor3=Color3.fromRGB(255,220,0);lbl.TextScaled=true
+		end
+	end
+end,nil,"Shows custom text above all players. Usage: globaltext [text]")
+
+-- 125. Remove global text
+addcmd("noglobaltext",{},function(a,s)
+	for _,p in ipairs(Players:GetPlayers()) do
+		local head=p.Character and p.Character:FindFirstChild("Head")
+		if head then local bg=head:FindFirstChild("IY_GlobalText");if bg then bg:Destroy() end end
+	end
+end,nil,"Removes the globaltext billboard from all players")
+
+-- 126. Swap colors of two players
+addcmd("swapcolors",{},function(a,s)
+	if not a[1] then return end
+	local t=Players:FindFirstChild(a[1])
+	if not t or not t.Character or not s.Character then return end
+	local sc=s.Character:FindFirstChild("Body Colors")
+	local tc=t.Character:FindFirstChild("Body Colors")
+	if sc and tc then
+		local tmp=sc:Clone();sc:Destroy();tc:Clone().Parent=s.Character;tmp.Parent=t.Character
+	end
+end,nil,"Swaps body colors between you and another player. Usage: swapcolors [player]")
+
+-- 127. Copy another player's appearance (body colors)
+addcmd("copyappearance",{},function(a,s)
+	if not a[1] then return end
+	local t=Players:FindFirstChild(a[1])
+	local tc=t and t.Character and t.Character:FindFirstChild("Body Colors")
+	local sc=s.Character
+	if tc and sc then
+		local old=sc:FindFirstChild("Body Colors");if old then old:Destroy() end
+		tc:Clone().Parent=sc
+	end
+end,nil,"Copies another player's body colors. Usage: copyappearance [player]")
+
+-- 128. Show player user ID
+addcmd("userid",{},function(a,s)
+	if not a[1] then notify("UserID","Your ID: "..s.UserId);return end
+	local t=Players:FindFirstChild(a[1])
+	if t then notify("UserID",t.Name..": "..t.UserId) else notify("UserID","Player not found") end
+end,nil,"Shows a player's UserId. Usage: userid [player] or just userid for self")
+
+-- 129. Show account age
+addcmd("accountage",{"age"},function(a,s)
+	local t=a[1] and Players:FindFirstChild(a[1]) or s
+	if t then notify("Account Age",t.Name.." joined "..(t.AccountAge or 0).." days ago") end
+end,nil,"Shows how old a player account is in days. Usage: accountage [player]")
+
+-- 130. Rainbow trail (cycle trail color)
+local _rtConn=nil
+addcmd("rainbowtrail",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	if _rtConn then return end
+	if _trailObj then _trailObj:Destroy();_trailObj=nil end
+	local a0=Instance.new("Attachment");a0.Position=Vector3.new(0,1,0);a0.Parent=r
+	local a1=Instance.new("Attachment");a1.Position=Vector3.new(0,-1,0);a1.Parent=r
+	_trailObj=Instance.new("Trail");_trailObj.Attachment0=a0;_trailObj.Attachment1=a1
+	_trailObj.Lifetime=1;_trailObj.Parent=r
+	_rtConn=RunService.RenderStepped:Connect(function()
+		if _trailObj and _trailObj.Parent then
+			local h=(tick()*0.5)%1
+			_trailObj.Color=ColorSequence.new(Color3.fromHSV(h,1,1),Color3.fromHSV((h+0.5)%1,1,1))
+		end
+	end)
+end,nil,"Adds an animated rainbow color-cycling trail to your character")
+
+-- 131. Stop rainbow trail
+addcmd("unrainbowtrail",{},function(a,s)
+	if _rtConn then _rtConn:Disconnect();_rtConn=nil end
+	if _trailObj then _trailObj:Destroy();_trailObj=nil end
+end,nil,"Stops and removes the rainbow trail")
+
+-- 132. Turn off all lights in workspace
+addcmd("blackout",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("PointLight") or v:IsA("SurfaceLight") or v:IsA("SpotLight") then v.Enabled=false end
+	end
+	game:GetService("Lighting").Brightness=0
+end,nil,"Disables all lights in workspace and sets brightness to 0")
+
+-- 133. Restore all lights
+addcmd("unblackout",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("PointLight") or v:IsA("SurfaceLight") or v:IsA("SpotLight") then v.Enabled=true end
+	end
+	game:GetService("Lighting").Brightness=1
+end,nil,"Re-enables all lights and restores brightness")
+
+-- 134. Set sky (change skybox)
+addcmd("sky",{},function(a,s)
+	local id=a[1] and a[1]:match("%d+") or "109937827"
+	local L=game:GetService("Lighting")
+	local old=L:FindFirstChildOfClass("Sky");if old then old:Destroy() end
+	local sky=Instance.new("Sky",L)
+	for _,face in ipairs({"Bk","Dn","Ft","Lf","Rt","Up"}) do
+		sky["Skybox"..face]="rbxassetid://"..id
+	end
+end,nil,"Changes the skybox to a custom asset. Usage: sky [assetId]")
+
+-- 135. Remove sky
+addcmd("nosky",{},function(a,s)
+	local sky=game:GetService("Lighting"):FindFirstChildOfClass("Sky")
+	if sky then sky:Destroy() end
+end,nil,"Removes the current skybox from Lighting")
+
+-- 136. Tilt character left
+addcmd("tiltleft",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=r.CFrame*CFrame.Angles(0,0,math.rad(45)) end
+end,nil,"Tilts your character 45 degrees to the left")
+
+-- 137. Tilt character right
+addcmd("tiltright",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=r.CFrame*CFrame.Angles(0,0,math.rad(-45)) end
+end,nil,"Tilts your character 45 degrees to the right")
+
+-- 138. Upside down
+addcmd("upsidedown",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=CFrame.new(r.Position)*CFrame.Angles(math.pi,0,0) end
+end,nil,"Flips your character upside down")
+
+-- 139. Right-side up
+addcmd("rightsideup",{"resetrotation"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=CFrame.new(r.Position) end
+end,nil,"Resets your character's rotation to upright")
+
+-- 140. Zoom to player (focus camera)
+addcmd("camfocus",{},function(a,s)
+	if not a[1] then return end
+	local t=Players:FindFirstChild(a[1])
+	local tr=t and t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+	if tr then workspace.CurrentCamera.CameraSubject=tr end
+end,nil,"Sets the camera to focus on another player. Usage: camfocus [player]")
+
+-- 141. Reset camera subject
+addcmd("resetcam",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then workspace.CurrentCamera.CameraSubject=h end
+end,nil,"Resets camera subject back to your own character")
+
+-- 142. First person lock
+addcmd("firstperson",{"fp","1pp"},function(a,s)
+	workspace.CurrentCamera.CameraMaxZoomDistance=0.5
+end,nil,"Locks the camera into first-person view")
+
+-- 143. Third person unlock
+addcmd("thirdperson",{"tp3","3pp"},function(a,s)
+	workspace.CurrentCamera.CameraMaxZoomDistance=400
+end,nil,"Restores third-person camera zoom distance")
+
+-- 144. Fly (basic bodyvelocity flight)
+local _flyConn=nil
+local _flyBV=nil
+local _flyBG=nil
+addcmd("fly",{},function(a,s)
+	if _flyConn then return end
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local h=s.Character:FindFirstChildOfClass("Humanoid");if h then h.PlatformStand=true end
+	_flyBV=Instance.new("BodyVelocity");_flyBV.Velocity=Vector3.new(0,0,0);_flyBV.MaxForce=Vector3.new(1e5,1e5,1e5);_flyBV.Parent=r
+	_flyBG=Instance.new("BodyGyro");_flyBG.MaxTorque=Vector3.new(1e5,1e5,1e5);_flyBG.CFrame=r.CFrame;_flyBG.Parent=r
+	local spd=tonumber(a[1]) or 50
+	local UIS=game:GetService("UserInputService")
+	_flyConn=RunService.RenderStepped:Connect(function()
+		local cam=workspace.CurrentCamera
+		local mv=Vector3.new()
+		if UIS:IsKeyDown(Enum.KeyCode.W) then mv=mv+cam.CFrame.LookVector end
+		if UIS:IsKeyDown(Enum.KeyCode.S) then mv=mv-cam.CFrame.LookVector end
+		if UIS:IsKeyDown(Enum.KeyCode.A) then mv=mv-cam.CFrame.RightVector end
+		if UIS:IsKeyDown(Enum.KeyCode.D) then mv=mv+cam.CFrame.RightVector end
+		if UIS:IsKeyDown(Enum.KeyCode.Space) then mv=mv+Vector3.new(0,1,0) end
+		if UIS:IsKeyDown(Enum.KeyCode.LeftShift) then mv=mv-Vector3.new(0,1,0) end
+		if _flyBV then _flyBV.Velocity=mv.Magnitude>0 and mv.Unit*spd or Vector3.new(0,0,0) end
+		if _flyBG and mv.Magnitude>0 then _flyBG.CFrame=CFrame.new(Vector3.new(),mv) end
+	end)
+end,nil,"Free-fly mode. WASD to move, Space=up, Shift=down. Optional speed arg")
+
+-- 145. Unfly
+addcmd("unfly",{"land"},function(a,s)
+	if _flyConn then _flyConn:Disconnect();_flyConn=nil end
+	if _flyBV then _flyBV:Destroy();_flyBV=nil end
+	if _flyBG then _flyBG:Destroy();_flyBG=nil end
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then h.PlatformStand=false end
+end,nil,"Stops flying and re-enables normal humanoid movement")
+
+-- 146. Brick character (make all parts SmoothPlastic)
+addcmd("brickchar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.Material=Enum.Material.SmoothPlastic end
+	end
+end,nil,"Sets all character part materials to SmoothPlastic")
+
+-- 147. Wood character
+addcmd("woodchar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.Material=Enum.Material.Wood;p.BrickColor=BrickColor.new("Reddish brown") end
+	end
+end,nil,"Sets all character parts to wood material and reddish-brown color")
+
+-- 148. Metal character
+addcmd("metalchar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.Material=Enum.Material.Metal;p.BrickColor=BrickColor.new("Mid gray") end
+	end
+end,nil,"Sets all character parts to metal material and gray color")
+
+-- 149. Diamond character
+addcmd("diamondchar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.Material=Enum.Material.DiamondPlate;p.BrickColor=BrickColor.new("Bright blue") end
+	end
+end,nil,"Sets all character parts to diamond plate material and blue color")
+
+-- 150. Ice character
+addcmd("icechar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.Material=Enum.Material.Ice;p.BrickColor=BrickColor.new("Light blue") end
+	end
+end,nil,"Sets all character parts to ice material and light blue color")
+
+
+-- ═══════════════════════════════════════════════════════════
+-- NoBANS Yeid 1.0v — Extended Command Pack (Part 4/4)
+-- ═══════════════════════════════════════════════════════════
+
+-- 151. Glass character
+addcmd("glasschar",{},function(a,s)
+	local c=s.Character;if not c then return end
+	for _,p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") then p.Material=Enum.Material.Glass;p.Transparency=0.4 end
+	end
+end,nil,"Sets all character parts to glass material with partial transparency")
+
+-- 152. Forcepush (push nearby parts away)
+addcmd("forcepush",{"push"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local radius=tonumber(a[1]) or 30;local power=tonumber(a[2]) or 200
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not v.Anchored and not (s.Character and v:IsDescendantOf(s.Character)) then
+			local dir=v.Position-r.Position
+			if dir.Magnitude<radius then
+				v.AssemblyLinearVelocity=dir.Unit*power
+			end
+		end
+	end
+end,nil,"Pushes all nearby unanchored parts away from you. Args: forcepush [radius] [power]")
+
+-- 153. Force pull (pull nearby parts toward you)
+addcmd("forcepull",{"pull"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local radius=tonumber(a[1]) or 30;local power=tonumber(a[2]) or 150
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not v.Anchored and not (s.Character and v:IsDescendantOf(s.Character)) then
+			local dir=r.Position-v.Position
+			if dir.Magnitude<radius then
+				v.AssemblyLinearVelocity=dir.Unit*power
+			end
+		end
+	end
+end,nil,"Pulls all nearby unanchored parts toward you. Args: forcepull [radius] [power]")
+
+-- 154. Gravity well (continuous pull loop)
+local _gravWellConn=nil
+addcmd("gravitywell",{},function(a,s)
+	if _gravWellConn then return end
+	local power=tonumber(a[1]) or 80
+	_gravWellConn=RunService.Heartbeat:Connect(function()
+		local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+		for _,v in ipairs(workspace:GetDescendants()) do
+			if v:IsA("BasePart") and not v.Anchored and not (s.Character and v:IsDescendantOf(s.Character)) then
+				local dir=r.Position-v.Position
+				if dir.Magnitude<40 then v.AssemblyLinearVelocity=dir.Unit*power end
+			end
+		end
+	end)
+end,nil,"Creates a gravity well that continuously pulls nearby parts. Optional power arg")
+
+-- 155. Gravity well off
+addcmd("nogravitywell",{},function(a,s)
+	if _gravWellConn then _gravWellConn:Disconnect();_gravWellConn=nil end
+end,nil,"Disables the gravity well")
+
+-- 156. Earthquake (shake all unanchored parts)
+addcmd("earthquake",{},function(a,s)
+	local power=tonumber(a[1]) or 60
+	for i=1,8 do
+		task.spawn(function()
+			task.wait(i*0.1)
+			for _,v in ipairs(workspace:GetDescendants()) do
+				if v:IsA("BasePart") and not v.Anchored then
+					v.AssemblyLinearVelocity=Vector3.new(math.random(-power,power),math.random(10,30),math.random(-power,power))
+				end
+			end
+		end)
+	end
+end,nil,"Shakes all unanchored parts in waves. Optional power arg")
+
+-- 157. Teleport to spawn
+addcmd("spawn",{"tospawn"},function(a,s)
+	local spawnParts={}
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("SpawnLocation") then table.insert(spawnParts,v) end
+	end
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r and #spawnParts>0 then r.CFrame=spawnParts[1].CFrame+Vector3.new(0,5,0) end
+end,nil,"Teleports you to the first SpawnLocation in the workspace")
+
+-- 158. Delete selection (part under cursor approximation)
+addcmd("deletenearest",{"delnear"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local nearest=nil;local nearDist=math.huge
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not (s.Character and v:IsDescendantOf(s.Character)) then
+			local d=(v.Position-r.Position).Magnitude
+			if d<nearDist then nearDist=d;nearest=v end
+		end
+	end
+	if nearest then nearest:Destroy();notify("DeleteNearest","Deleted: "..nearest.Name) end
+end,nil,"Destroys the nearest part to your character")
+
+-- 159. Weld all workspace parts together
+addcmd("weldworld",{},function(a,s)
+	local parts={}
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not (s.Character and v:IsDescendantOf(s.Character)) then table.insert(parts,v) end
+	end
+	for i=2,#parts do
+		local w=Instance.new("WeldConstraint");w.Part0=parts[1];w.Part1=parts[i];w.Parent=parts[1]
+	end
+	notify("WeldWorld","Welded "..#parts.." parts together")
+end,nil,"Welds all workspace parts together into a single assembly")
+
+-- 160. Lock camera to look at own character
+addcmd("selfcam",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChildOfClass("Humanoid")
+	if h then workspace.CurrentCamera.CameraSubject=h end
+	workspace.CurrentCamera.CameraType=Enum.CameraType.Track
+end,nil,"Sets camera to track your own character")
+
+-- 161. Free camera mode
+addcmd("freecam",{},function(a,s)
+	workspace.CurrentCamera.CameraType=Enum.CameraType.Scriptable
+end,nil,"Sets camera type to Scriptable (free camera mode)")
+
+-- 162. Normal camera
+addcmd("normalcam",{},function(a,s)
+	workspace.CurrentCamera.CameraType=Enum.CameraType.Custom
+end,nil,"Restores camera to the default Custom follow mode")
+
+-- 163. Headbob animation
+local _headbobConn=nil
+addcmd("headbob",{},function(a,s)
+	if _headbobConn then return end
+	_headbobConn=RunService.RenderStepped:Connect(function()
+		local c=s.Character;if not c then return end
+		local neck=c:FindFirstChild("Neck",true) or c:FindFirstChild("NeckJoint",true)
+		if neck and neck:IsA("Motor6D") then
+			local t=tick()
+			neck.Transform=CFrame.new(0,math.sin(t*8)*0.05,0)*CFrame.Angles(math.sin(t*4)*0.04,0,0)
+		end
+	end)
+end,nil,"Adds a subtle head-bob animation while running")
+
+-- 164. Unheadbob
+addcmd("unheadbob",{},function(a,s)
+	if _headbobConn then _headbobConn:Disconnect();_headbobConn=nil end
+	local c=s.Character;if not c then return end
+	local neck=c:FindFirstChild("Neck",true)
+	if neck and neck:IsA("Motor6D") then neck.Transform=CFrame.new() end
+end,nil,"Stops the head-bob animation")
+
+-- 165. Punch anim (wave arm forward)
+addcmd("punch",{},function(a,s)
+	local c=s.Character;if not c then return end
+	local arm=c:FindFirstChild("RightUpperArm") or c:FindFirstChild("Right Arm")
+	local joint=arm and (arm:FindFirstChildOfClass("Motor6D") or c:FindFirstChild("Right Shoulder",true))
+	if joint and joint:IsA("Motor6D") then
+		local orig=joint.C0
+		task.spawn(function()
+			for i=1,10 do joint.C0=orig*CFrame.Angles(-i*0.15,0,0);task.wait(0.02) end
+			for i=10,0,-1 do joint.C0=orig*CFrame.Angles(-i*0.15,0,0);task.wait(0.02) end
+			joint.C0=orig
+		end)
+	end
+end,nil,"Plays a quick arm punch animation on your character")
+
+-- 166. Wave animation
+addcmd("wave",{},function(a,s)
+	local c=s.Character;if not c then return end
+	local shoulder=c:FindFirstChild("Right Shoulder",true)
+	if shoulder and shoulder:IsA("Motor6D") then
+		local orig=shoulder.C0
+		task.spawn(function()
+			for i=1,6 do
+				for j=0,20 do shoulder.C0=orig*CFrame.Angles(0,0,-math.abs(math.sin(j*0.3))*1.2);task.wait(0.04) end
+			end
+			shoulder.C0=orig
+		end)
+	end
+end,nil,"Plays a waving animation using the right arm shoulder joint")
+
+-- 167. Neck snap (rotate neck 180)
+addcmd("necksnap",{},function(a,s)
+	local c=s.Character;if not c then return end
+	local neck=c:FindFirstChild("Neck",true) or c:FindFirstChild("NeckJoint",true)
+	if neck and neck:IsA("Motor6D") then
+		local orig=neck.C0
+		neck.C0=orig*CFrame.Angles(0,math.pi,0)
+		task.delay(2,function() if neck and neck.Parent then neck.C0=orig end end)
+	end
+end,nil,"Rotates your neck 180 degrees briefly then snaps back")
+
+-- 168. Shrink head R6
+addcmd("shrinkhead",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChild("Head");if h then h.Size=Vector3.new(0.5,0.25,0.25) end
+end,nil,"Shrinks your head to a tiny size (R6 direct resize)")
+
+-- 169. Normal head R6
+addcmd("normalhead",{},function(a,s)
+	local h=s.Character and s.Character:FindFirstChild("Head");if h then h.Size=Vector3.new(2,1,1) end
+end,nil,"Resets your head to normal R6 size (2, 1, 1)")
+
+-- 170. Copy size of another player's character
+addcmd("copysize",{},function(a,s)
+	if not a[1] then return end
+	local t=Players:FindFirstChild(a[1])
+	if not t or not t.Character or not s.Character then return end
+	for _,tp in ipairs(t.Character:GetDescendants()) do
+		if tp:IsA("BasePart") then
+			local sp=s.Character:FindFirstChild(tp.Name)
+			if sp and sp:IsA("BasePart") then sp.Size=tp.Size end
+		end
+	end
+end,nil,"Copies the part sizes of another player's character. Usage: copysize [player]")
+
+-- 171. No animations (stop animator)
+addcmd("noanim",{"stopanims"},function(a,s)
+	local c=s.Character;if not c then return end
+	local animator=c:FindFirstChildOfClass("Humanoid") and c:FindFirstChildOfClass("Humanoid"):FindFirstChildOfClass("Animator")
+	if animator then animator:Destroy() end
+end,nil,"Destroys the Animator so no animations play on your character")
+
+-- 172. Print all tools in backpack
+addcmd("mytools",{"listtools"},function(a,s)
+	local bp=s:FindFirstChildOfClass("Backpack");if not bp then return end
+	local names={}
+	for _,v in ipairs(bp:GetChildren()) do if v:IsA("Tool") then table.insert(names,v.Name) end end
+	notify("My Tools",#names>0 and table.concat(names,", ") or "No tools")
+end,nil,"Lists all tools currently in your backpack")
+
+-- 173. Remove specific tool from backpack
+addcmd("removetool",{},function(a,s)
+	if not a[1] then return end
+	local bp=s:FindFirstChildOfClass("Backpack");if not bp then return end
+	for _,v in ipairs(bp:GetChildren()) do
+		if v:IsA("Tool") and v.Name:lower()==a[1]:lower() then v:Destroy();notify("RemoveTool","Removed: "..a[1]);return end
+	end
+end,nil,"Removes a specific tool from your backpack by name. Usage: removetool [name]")
+
+-- 174. Clear backpack
+addcmd("clearbackpack",{"emptybackpack"},function(a,s)
+	local bp=s:FindFirstChildOfClass("Backpack");if not bp then return end
+	for _,v in ipairs(bp:GetChildren()) do if v:IsA("Tool") then v:Destroy() end end
+end,nil,"Removes all tools from your backpack")
+
+-- 175. Unequip current tool
+addcmd("unequip",{},function(a,s)
+	local c=s.Character;if not c then return end
+	local tool=c:FindFirstChildOfClass("Tool")
+	if tool then tool.Parent=s:FindFirstChildOfClass("Backpack") or s end
+end,nil,"Moves your currently held tool back into your backpack")
+
+-- 176. Print character hierarchy
+addcmd("hierarchy",{"charinfo"},function(a,s)
+	local c=s.Character;if not c then return end
+	local info={}
+	for _,v in ipairs(c:GetChildren()) do table.insert(info,v.ClassName..": "..v.Name) end
+	notify("Char Hierarchy",table.concat(info,"\n"))
+end,nil,"Shows the direct children of your character in a notification")
+
+-- 177. Slow fall (reduce fall speed)
+local _slowFallConn=nil
+addcmd("slowfall",{},function(a,s)
+	if _slowFallConn then return end
+	_slowFallConn=RunService.RenderStepped:Connect(function()
+		local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+		if r and r.AssemblyLinearVelocity.Y<-5 then
+			r.AssemblyLinearVelocity=Vector3.new(r.AssemblyLinearVelocity.X,-4,r.AssemblyLinearVelocity.Z)
+		end
+	end)
+end,nil,"Limits your fall speed so you descend slowly like a feather")
+
+-- 178. No slow fall
+addcmd("noslowfall",{},function(a,s)
+	if _slowFallConn then _slowFallConn:Disconnect();_slowFallConn=nil end
+end,nil,"Disables the slow fall limiter")
+
+-- 179. Magnetic (attract to nearest surface)
+addcmd("magnetic",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local nearest=nil;local nearDist=math.huge
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not (s.Character and v:IsDescendantOf(s.Character)) then
+			local d=(v.Position-r.Position).Magnitude
+			if d<nearDist then nearDist=d;nearest=v end
+		end
+	end
+	if nearest then r.CFrame=CFrame.new(nearest.Position+Vector3.new(0,nearest.Size.Y/2+3,0)) end
+end,nil,"Teleports you on top of the nearest part in the workspace")
+
+-- 180. Size all workspace parts
+addcmd("sizeall",{},function(a,s)
+	local scale=tonumber(a[1]) or 2
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not v.Locked and not (s.Character and v:IsDescendantOf(s.Character)) then
+			v.Size=v.Size*scale
+		end
+	end
+end,nil,"Scales all unlocked workspace parts by a multiplier. Usage: sizeall [scale]")
+
+-- 181. Miniaturize world
+addcmd("miniworld",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not v.Locked and not (s.Character and v:IsDescendantOf(s.Character)) then
+			v.Size=v.Size*0.25
+		end
+	end
+end,nil,"Scales all workspace parts down to 25% of their original size")
+
+-- 182. Randomize positions of workspace parts
+addcmd("randomizeworld",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not v.Anchored and not (s.Character and v:IsDescendantOf(s.Character)) then
+			v.Position=Vector3.new(math.random(-200,200),math.random(5,50),math.random(-200,200))
+		end
+	end
+end,nil,"Randomly repositions all unanchored workspace parts")
+
+-- 183. Neon world (all parts neon)
+addcmd("neonworld",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") then v.Material=Enum.Material.Neon end
+	end
+end,nil,"Sets all workspace part materials to Neon")
+
+-- 184. Normal world materials
+addcmd("normalworld",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") then v.Material=Enum.Material.SmoothPlastic end
+	end
+end,nil,"Resets all workspace part materials to SmoothPlastic")
+
+-- 185. Rainbow world (cycle part colors)
+local _rwConn=nil
+addcmd("rainbowworld",{},function(a,s)
+	if _rwConn then return end
+	_rwConn=RunService.RenderStepped:Connect(function()
+		local h=(tick()*0.3)%1
+		for _,v in ipairs(workspace:GetDescendants()) do
+			if v:IsA("BasePart") and not (s.Character and v:IsDescendantOf(s.Character)) then
+				v.Color=Color3.fromHSV((h+(v:GetDebugId():len()*0.01))%1,0.8,1)
+			end
+		end
+	end)
+end,nil,"Cycles all workspace part colors through a rainbow every frame")
+
+-- 186. Stop rainbow world
+addcmd("norainbowworld",{},function(a,s)
+	if _rwConn then _rwConn:Disconnect();_rwConn=nil end
+end,nil,"Stops the rainbow world color cycling")
+
+-- 187. Spin world (rotate all parts)
+addcmd("spinworld",{},function(a,s)
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and not v.Anchored and not (s.Character and v:IsDescendantOf(s.Character)) then
+			v.AssemblyAngularVelocity=Vector3.new(math.random(-5,5),math.random(-5,5),math.random(-5,5))
+		end
+	end
+end,nil,"Applies random angular velocity to all unanchored parts in the workspace")
+
+-- 188. Warp to 0,0,0
+addcmd("origin",{"zero"},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=CFrame.new(0,5,0) end
+end,nil,"Teleports you to the world origin (0, 5, 0)")
+
+-- 189. Teleport behind player
+addcmd("behind",{},function(a,s)
+	if not a[1] then return end
+	local t=Players:FindFirstChild(a[1])
+	local tr=t and t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+	local sr=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if tr and sr then sr.CFrame=tr.CFrame*CFrame.new(0,0,5) end
+end,nil,"Teleports you directly behind another player. Usage: behind [player]")
+
+-- 190. Teleport in front of player
+addcmd("infront",{},function(a,s)
+	if not a[1] then return end
+	local t=Players:FindFirstChild(a[1])
+	local tr=t and t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+	local sr=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if tr and sr then sr.CFrame=tr.CFrame*CFrame.new(0,0,-5) end
+end,nil,"Teleports you directly in front of another player. Usage: infront [player]")
+
+-- 191. Teleport above player
+addcmd("above",{},function(a,s)
+	if not a[1] then return end
+	local t=Players:FindFirstChild(a[1])
+	local tr=t and t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+	local sr=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if tr and sr then sr.CFrame=tr.CFrame*CFrame.new(0,15,0) end
+end,nil,"Teleports you 15 studs above another player. Usage: above [player]")
+
+-- 192. Clone character (fake copy of self)
+addcmd("cloneself",{},function(a,s)
+	local c=s.Character;if not c then return end
+	local clone=c:Clone();clone.Name="IY_Clone";clone.Parent=workspace
+	for _,v in ipairs(clone:GetDescendants()) do
+		if v:IsA("Script") or v:IsA("LocalScript") then v:Destroy() end
+	end
+	local h=clone:FindFirstChildOfClass("Humanoid");if h then h.DisplayName="[CLONE] "..s.DisplayName end
+	game:GetService("Debris"):AddItem(clone,tonumber(a[1]) or 15)
+end,nil,"Spawns a visual clone of your character. Optional lifetime arg (default 15s)")
+
+-- 193. Teleport clone to player
+addcmd("sendclone",{},function(a,s)
+	local clone=workspace:FindFirstChild("IY_Clone");if not clone then return end
+	if not a[1] then return end
+	local t=Players:FindFirstChild(a[1])
+	local tr=t and t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+	local cr=clone:FindFirstChild("HumanoidRootPart")
+	if tr and cr then cr.CFrame=tr.CFrame*CFrame.new(0,0,3) end
+end,nil,"Moves your IY_Clone to a target player. Usage: sendclone [player]")
+
+-- 194. Delete clone
+addcmd("deleteclone",{},function(a,s)
+	local clone=workspace:FindFirstChild("IY_Clone");if clone then clone:Destroy() end
+end,nil,"Destroys your IY_Clone from the workspace")
+
+-- 195. Print game name
+addcmd("gamename",{},function(a,s)
+	notify("Game Name",game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId).Name)
+end,nil,"Shows the current game's name from the MarketplaceService")
+
+-- 196. Random teleport
+addcmd("randomtp",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+	if r then r.CFrame=CFrame.new(math.random(-500,500),50,math.random(-500,500)) end
+end,nil,"Teleports you to a random position in the map (-500 to 500 range)")
+
+-- 197. Jetpack (continuous upward hover)
+local _jetConn=nil
+addcmd("jetpack",{},function(a,s)
+	if _jetConn then return end
+	local UIS=game:GetService("UserInputService")
+	_jetConn=RunService.RenderStepped:Connect(function()
+		if UIS:IsKeyDown(Enum.KeyCode.Space) then
+			local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart")
+			if r then r.AssemblyLinearVelocity=Vector3.new(r.AssemblyLinearVelocity.X,60,r.AssemblyLinearVelocity.Z) end
+		end
+	end)
+end,nil,"Holds Space to jet upward continuously")
+
+-- 198. Unjetpack
+addcmd("unjetpack",{},function(a,s)
+	if _jetConn then _jetConn:Disconnect();_jetConn=nil end
+end,nil,"Disables the jetpack effect")
+
+-- 199. Shockwave (ring explosion outward)
+addcmd("shockwave",{},function(a,s)
+	local r=s.Character and s.Character:FindFirstChild("HumanoidRootPart");if not r then return end
+	local power=tonumber(a[1]) or 300
+	for i=1,12 do
+		local angle=i*(math.pi*2/12)
+		local dir=Vector3.new(math.cos(angle),0,math.sin(angle))
+		for _,v in ipairs(workspace:GetDescendants()) do
+			if v:IsA("BasePart") and not v.Anchored and not (s.Character and v:IsDescendantOf(s.Character)) then
+				local toV=v.Position-r.Position
+				if toV.Magnitude<20 then v.AssemblyLinearVelocity=toV.Unit*power end
+			end
+		end
+	end
+end,nil,"Creates a radial shockwave pushing nearby parts outward. Optional power arg")
+
+-- 200. Freeze players mid-air
+addcmd("freezeplayers",{},function(a,s)
+	for _,p in ipairs(Players:GetPlayers()) do
+		if p~=s and p.Character then
+			local r=p.Character:FindFirstChild("HumanoidRootPart")
+			if r then r.Anchored=true end
+		end
+	end
+	notify("FreezePlayers","All other players anchored (client-side)")
+end,nil,"Anchors all other players' HumanoidRootParts (client-side only)")
+
+-- BONUS: Unfreeze players
+addcmd("unfreezeplayers",{},function(a,s)
+	for _,p in ipairs(Players:GetPlayers()) do
+		if p.Character then
+			local r=p.Character:FindFirstChild("HumanoidRootPart")
+			if r then r.Anchored=false end
+		end
+	end
+end,nil,"Un-anchors all players' HumanoidRootParts")
+
